@@ -123,6 +123,15 @@ function Cover() {
   );
 }
 
+function MobileChapter({ chapter }: { chapter: Chapter }) {
+  return (
+    <div className="festival-book__mobile-chapter">
+      <PhotoPage chapter={chapter} />
+      <RecapPage chapter={chapter} />
+    </div>
+  );
+}
+
 export function FestivalBook() {
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -250,10 +259,16 @@ export function FestivalBook() {
                 <>
                   <div className="festival-book__incoming" aria-hidden="true">
                     <RecapPage chapter={nextChapter} />
+                    <MobileChapter chapter={nextChapter} />
                   </div>
                   <div className="festival-book__leaf" aria-hidden="true">
                     <div className="festival-book__face">
-                      {chapter ? <RecapPage chapter={chapter} /> : <Cover />}
+                      {chapter ? (
+                        <>
+                          <RecapPage chapter={chapter} />
+                          <MobileChapter chapter={chapter} />
+                        </>
+                      ) : <Cover />}
                     </div>
                     <div className="festival-book__face festival-book__face--back">
                       <PhotoPage chapter={nextChapter} />

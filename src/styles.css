@@ -480,6 +480,10 @@
     grid-column: 2;
   }
 
+  .festival-book__mobile-chapter {
+    display: none;
+  }
+
   .festival-book__volume[data-page="0"] .festival-book__binding,
   .festival-book__volume[data-page="0"] .festival-book__spread {
     clip-path: inset(0 0 0 50% round 7px);
@@ -667,16 +671,89 @@
     .festival-book { width: min(100% - 20px, 550px); padding-top: 24px; }
   }
 
-  @media (max-width: 460px) {
-    .festival-book__volume { aspect-ratio: 1.35; }
-  }
+  @media (max-width: 600px) and (orientation: portrait) {
+    .festival-book-stage { overflow: clip; }
 
-  @media (max-width: 460px) and (min-height: 600px) {
-    .festival-book__scene { padding-block: 42px; }
+    .festival-book {
+      width: min(100% - 36px, 420px);
+      padding-block: 12px;
+    }
 
-    .festival-book__volume[data-page="0"] {
-      transform: scale(calc(1 + (1 - var(--opening)) * 0.3))
-        translateX(calc((1 - var(--opening)) * -25%));
+    .festival-book__volume {
+      height: min(510px, max(335px, calc(var(--book-stage-available) - 26px)));
+      aspect-ratio: auto;
+    }
+
+    .festival-book__volume[data-page="0"] { transform: none; }
+
+    .festival-book__volume[data-page="0"] .festival-book__binding,
+    .festival-book__volume[data-page="0"] .festival-book__spread {
+      clip-path: none;
+    }
+
+    .festival-book__leaf,
+    .festival-book__incoming {
+      inset: 0;
+    }
+
+    .festival-book__incoming,
+    .festival-book__face,
+    .festival-book__cover { border-radius: 7px; }
+
+    .festival-book__face--back,
+    .festival-book__face > .festival-book__paper,
+    .festival-book__incoming > .festival-book__paper { display: none; }
+
+    .festival-book__spread,
+    .festival-book__mobile-chapter {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-content: center;
+      height: 100%;
+      padding-block: 10px;
+      background: #fff5e0;
+    }
+
+    .festival-book__spread > .festival-book__paper--right { grid-column: auto; }
+
+    .festival-book__paper {
+      height: auto;
+      padding: 0 16px;
+      background: none;
+    }
+
+    .festival-book__paper--left {
+      gap: 4px;
+      padding-bottom: 9px;
+    }
+
+    .festival-book__year { font-size: clamp(28px, 6svh, 48px); }
+
+    .festival-book__paper figure { max-width: 270px; }
+
+    .festival-book__paper figure img {
+      display: block;
+      height: clamp(76px, 16svh, 142px);
+      border-width: 2px;
+    }
+
+    .festival-book__paper figcaption { font-size: 10px; }
+    .festival-book__date { font-size: 12px; }
+    .festival-book__page-logo { max-width: 148px; }
+    .festival-book__paper h2 { font-size: clamp(22px, 4svh, 30px); }
+
+    .festival-book__paper h2 + p {
+      margin: 5px 0 7px;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .festival-book__facts { font-size: 12px; }
+
+    .festival-book__facts div { padding-block: 3px; }
+
+    .festival-book__cover strong {
+      font-size: clamp(33px, 6svh, 48px);
     }
   }
 
