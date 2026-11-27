@@ -140,7 +140,9 @@ function Index() {
           <h2 id="programme-preview-title">
             Every page <em>has a place.</em>
           </h2>
-          <p className="programme-preview__summary">Schedule pending organiser approval.</p>
+          <p className="programme-preview__summary">
+            The schedule will be published once the organisers confirm the sessions.
+          </p>
           <Button asChild size="lg" className="rounded-full px-5">
             <Link to="/schedule">
               Programme updates <ArrowRight aria-hidden="true" />
