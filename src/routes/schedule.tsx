@@ -1,8 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { festivalPreviewMeta } from "@/lib/festival-preview";
+
 export const Route = createFileRoute("/schedule")({
-  head: () => ({
+  head: ({ match }) => ({
     meta: [
+      ...festivalPreviewMeta(match.pathname),
       { title: "Schedule | Pune Book Festival 2026" },
       {
         name: "description",

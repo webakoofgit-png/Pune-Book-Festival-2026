@@ -815,23 +815,37 @@
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 5px 12px;
+    gap: 8px 12px;
     padding-top: 12px;
     color: #6b5550;
     font-size: 13px;
   }
 
-  .festival-intro__photo a {
+  .festival-intro__photo figcaption > :is(span, a) {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    min-height: 36px;
+    padding: 6px 12px;
+    gap: 7px;
+    border: 1px solid #e5d4bd;
+    border-radius: 999px;
+    line-height: 1.3;
+  }
+
+  .festival-intro__photo figcaption > span {
+    color: #60433a;
+    background: #f3e8d8;
+  }
+
+  .festival-intro__photo figcaption > a {
     color: var(--festival-wine);
+    background: #fffaf2;
     font-weight: 700;
-    text-underline-offset: 4px;
   }
 
   .festival-intro__photo a:hover {
-    text-decoration: underline;
+    border-color: var(--festival-wine);
+    background: #f6e6e2;
   }
 
   .festival-intro__photo svg {
@@ -966,6 +980,40 @@
     color: var(--muted-foreground);
     font-size: 14px;
     line-height: 1.65;
+  }
+
+  .programme-preview--home {
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    width: min(100% - clamp(40px, 6vw, 104px), 1392px);
+    padding-block: clamp(24px, 3vw, 38px);
+    gap: clamp(20px, 3vw, 44px);
+  }
+
+  .programme-preview--home h2 {
+    font-size: clamp(40px, 5.5vw, 76px);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+  }
+
+  .programme-preview--home h2 em {
+    display: block;
+    color: var(--festival-wine);
+    font-style: normal;
+  }
+
+  .programme-preview__summary {
+    margin: 22px 0;
+    color: #604b41;
+    font-size: clamp(14px, 1.25vw, 16px);
+    line-height: 1.6;
+  }
+
+  .programme-preview__illustration {
+    display: block;
+    justify-self: start;
+    width: min(100%, 400px);
+    height: auto;
+    background: radial-gradient(ellipse at 50% 54%, #f7de9f 0%, #f8e7bc 44%, transparent 71%);
   }
 
   .visit-band {
@@ -1616,6 +1664,8 @@
     .programme-preview__inner,
     .participate-band__inner { grid-template-columns: 1fr; gap: 26px; }
     .programme-preview { width: min(100% - 36px, 1240px); padding-block: 62px; }
+    .programme-preview--home { padding-block: 26px; gap: 12px; }
+    .programme-preview__illustration { justify-self: center; width: min(100%, 290px); }
     .programme-preview__inner { width: min(100% - 36px, 1240px); padding-block: 58px; }
     .programme-preview__notice { padding-left: 18px; }
     .visit-band h2,

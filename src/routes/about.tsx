@@ -35,6 +35,7 @@ import samarthLogo from "@/assets/logos/samarth-yuva.webp";
 import fergussonLogo from "@/assets/logos/fergusson-college.png";
 import pmcLogo from "@/assets/logos/pune-municipal-corporation.webp";
 import maharashtraLogo from "@/assets/logos/maharashtra-government.png";
+import { festivalPreviewMeta } from "@/lib/festival-preview";
 
 const festivalPhotos = [
   { src: photo1, alt: "Children seated together on the festival floor" },
@@ -79,8 +80,9 @@ const archiveLogos = [
 ];
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
+  head: ({ match }) => ({
     meta: [
+      ...festivalPreviewMeta(match.pathname),
       { title: "About | Pune Book Festival 2026" },
       {
         name: "description",

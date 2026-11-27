@@ -4,10 +4,12 @@ import { ArrowRight, BookOpen } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { festival2026, getShantataPhase, type ShantataPhase } from "@/lib/festival";
+import { festivalPreviewMeta } from "@/lib/festival-preview";
 
 export const Route = createFileRoute("/shantata-2026")({
-  head: () => ({
+  head: ({ match }) => ({
     meta: [
+      ...festivalPreviewMeta(match.pathname),
       { title: "Shantata 2026 | Pune Book Festival" },
       {
         name: "description",

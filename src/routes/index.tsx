@@ -1,11 +1,13 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, CalendarDays, Clock, MapPin } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CalendarDays, Camera, Clock, MapPin } from "lucide-react";
 
 import festivalGrounds from "@/assets/gallery/photo-3.webp";
+import childrenReading from "@/assets/programme/children-reading.webp";
 import shushingBoy from "@/assets/shantata/shushing-boy.webp";
 import { FestivalBook } from "@/components/festival-book";
 import { Button } from "@/components/ui/button";
 import { festival2026 } from "@/lib/festival";
+import { festivalPreviewMeta } from "@/lib/festival-preview";
 
 const shantataDate = new Intl.DateTimeFormat("en-GB", {
   dateStyle: "medium",
@@ -13,8 +15,9 @@ const shantataDate = new Intl.DateTimeFormat("en-GB", {
 }).format(festival2026.shantata.startsAt);
 
 export const Route = createFileRoute("/")({
-  head: () => ({
+  head: ({ match }) => ({
     meta: [
+      ...festivalPreviewMeta(match.pathname),
       { title: "Pune Book Festival 2026 | Where Stories Come Alive" },
       {
         name: "description",
@@ -92,7 +95,9 @@ function Index() {
             decoding="async"
           />
           <figcaption>
-            <span>The festival grounds from above</span>
+            <span>
+              <Camera aria-hidden="true" /> Festival from above
+            </span>
             <Link to="/about" hash="festival-photos">
               View photo archive <ArrowUpRight aria-hidden="true" />
             </Link>
@@ -126,19 +131,31 @@ function Index() {
         </div>
       </section>
 
-      <section className="programme-preview section-wrap">
+      <section
+        className="programme-preview programme-preview--home"
+        aria-labelledby="programme-preview-title"
+      >
         <div>
-          <div className="section-index">02 <span>WHAT'S ON</span></div>
           <p className="eyebrow">The 2026 programme</p>
-          <h2>Every page has a place.</h2>
+          <h2 id="programme-preview-title">
+            Every page <em>has a place.</em>
+          </h2>
+          <p className="programme-preview__summary">Schedule pending organiser approval.</p>
+          <Button asChild size="lg" className="rounded-full px-5">
+            <Link to="/schedule">
+              Programme updates <ArrowRight aria-hidden="true" />
+            </Link>
+          </Button>
         </div>
-        <div className="programme-preview__notice">
-          <p className="programme-preview__status">Programme announcement pending</p>
-          <p>Confirmed sessions and experiences will appear here after organiser approval.</p>
-          <Link to="/schedule" className="text-link">
-            Programme updates <ArrowRight aria-hidden="true" />
-          </Link>
-        </div>
+        <img
+          className="programme-preview__illustration"
+          src={childrenReading}
+          alt="Illustration of four children reading colourful books together"
+          width={760}
+          height={727}
+          loading="lazy"
+          decoding="async"
+        />
       </section>
 
       <section className="visit-band">
