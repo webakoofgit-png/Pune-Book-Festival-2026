@@ -18,7 +18,7 @@ export const Route = createFileRoute("/festival/2026")({
       { property: "og:title", content: "Festival 2026 | Pune Book Festival" },
       {
         property: "og:description",
-        content: "Plan for Pune Book Festival, 12–20 December 2026 at Fergusson College Ground.",
+        content: `Plan for ${festival2026.name}, ${festival2026.dates} at ${festival2026.venue}.`,
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -34,9 +34,9 @@ function Festival2026() {
       <section className="subpage-hero">
         <div className="subpage-hero__inner">
           <p className="eyebrow eyebrow--light">{festival2026.edition}</p>
-          <h1>Festival <em>2026</em></h1>
+          <h1>Festival <em>{festival2026.year}</em></h1>
           <p className="subpage-hero__lead">
-            Nine December days for books, readers and stories in Pune.
+            Nine days of books, literature and reading, organised by {festival2026.organiser}.
           </p>
           <p className="subpage-hero__marathi" lang="mr">{festival2026.marathiName}</p>
         </div>
@@ -65,8 +65,7 @@ function Festival2026() {
           <div className="programme-preview__notice">
             <p className="programme-preview__status">Announcement pending</p>
             <p>
-              Session times, stages, speakers and visitor information will be published after
-              organiser approval. No sessions are listed yet.
+              The schedule will list confirmed sessions, speakers, stages and times once approved.
             </p>
             <Button asChild variant="outline">
               <Link to="/schedule">View schedule updates <ArrowRight aria-hidden="true" /></Link>
@@ -77,8 +76,8 @@ function Festival2026() {
 
       <section className="campaign-callout section-wrap">
         <p className="eyebrow">Before the festival</p>
-        <h2 lang="mr">शांतता... पुणेकर वाचत आहेत</h2>
-        <p>Take part in the reading hour on {festival2026.shantata.date}.</p>
+        <h2 lang="mr">{festival2026.shantata.name}</h2>
+        <p>Take part in the reading hour on {festival2026.shantata.date}, {festival2026.shantata.hours}.</p>
         <Link to="/shantata-2026" className="text-link">
           Discover Shantata <ArrowRight aria-hidden="true" />
         </Link>

@@ -11,24 +11,26 @@ import { festivalPreviewMeta } from "@/lib/festival-preview";
 
 const shantataDate = new Intl.DateTimeFormat("en-GB", {
   dateStyle: "medium",
-  timeZone: "Asia/Kolkata",
+  timeZone: festival2026.timeZone,
 }).format(festival2026.shantata.startsAt);
+
+const homeTitle = `${festival2026.name} | Dates, Schedule, Authors & Book Exhibition`;
+const homeDescription =
+  `Explore the fourth edition at ${festival2026.venue}. Find festival dates, programme updates, book exhibitions, reading initiatives and visitor information.`;
 
 export const Route = createFileRoute("/")({
   head: ({ match }) => ({
     meta: [
       ...festivalPreviewMeta(match.pathname),
-      { title: "Pune Book Festival 2026 | Where Stories Come Alive" },
+      { title: homeTitle },
       {
         name: "description",
-        content:
-          "Join Pune Book Festival 2026 at Fergusson College Ground from 12–20 December, 11 AM–8 PM IST. Discover the Shantata reading campaign.",
+        content: homeDescription,
       },
-      { property: "og:title", content: "Pune Book Festival 2026 | Where Stories Come Alive" },
+      { property: "og:title", content: homeTitle },
       {
         property: "og:description",
-        content:
-          "Nine days of books and shared stories in Pune, 12–20 December 2026 at Fergusson College Ground.",
+        content: homeDescription,
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -76,8 +78,8 @@ function Index() {
             A city, <em>a million stories.</em>
           </h2>
           <p className="festival-intro__lead">
-            Browse books in Marathi, Hindi and English, meet writers and publishers, and find
-            something new to read.
+            A celebration of books, ideas and the joy of reading. Join Pune for the fourth edition
+            at {festival2026.venue}.
           </p>
           <Button asChild size="lg" className="h-11 px-5">
             <Link to="/about">
@@ -118,7 +120,7 @@ function Index() {
           />
           <div>
             <p className="eyebrow eyebrow--light">A citywide reading hour</p>
-            <h2 lang="mr">शांतता... पुणेकर वाचत आहेत</h2>
+            <h2 lang="mr">{festival2026.shantata.name}</h2>
             <p>
               Read anywhere · {shantataDate} · {festival2026.shantata.hours}
             </p>

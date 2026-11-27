@@ -36,6 +36,7 @@ import fergussonLogo from "@/assets/logos/fergusson-college.png";
 import pmcLogo from "@/assets/logos/pune-municipal-corporation.webp";
 import maharashtraLogo from "@/assets/logos/maharashtra-government.png";
 import { festivalPreviewMeta } from "@/lib/festival-preview";
+import { festival2026 } from "@/lib/festival";
 
 const festivalPhotos = [
   { src: photo1, alt: "Children seated together on the festival floor" },
@@ -119,11 +120,11 @@ function About() {
           <p className="eyebrow">Since 2023</p>
           <h2>Reading belongs to everyone.</h2>
           <p>
-            Pune Book Festival celebrates books and reading culture. The 2026 edition welcomes
-            readers, families, students, authors and publishers to Fergusson College Ground.
+            Pune Book Festival began in 2023 as a platform for books, literature and reading. It
+            brings publishers, authors, readers and institutions together.
           </p>
           <p className="approval-note">
-            Organiser, committee and partner information will be added when officially approved.
+            Organised by {festival2026.organiser}, under the {festival2026.organiserAffiliation}.
           </p>
         </div>
       </section>

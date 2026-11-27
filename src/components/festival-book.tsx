@@ -11,12 +11,15 @@ const chapters = [
     year: 2023,
     title: "The first chapter",
     dates: "16–24 December 2023",
-    summary:
-      "Pune’s first edition brought readers to Fergusson College and set four Guinness World Records.",
+    summary: "Pune’s first edition brought readers, publishers and authors to Fergusson College.",
     image: festival2023,
     imageAlt: "Visitors outside the Pune Book Festival exhibition in 2023",
     credit: "National Book Trust, India",
-    facts: ["5L+", "8.5L+", "₹12 Cr+"],
+    facts: [
+      { label: "Visitors", value: "5 lakh+" },
+      { label: "Stalls", value: "About 250" },
+      { label: "Guinness records", value: "4" },
+    ],
   },
   {
     year: 2024,
@@ -27,7 +30,11 @@ const chapters = [
     image: festival2024,
     imageAlt: "Readers browsing the exhibition stalls in the festival photo archive",
     credit: "Festival photo archive",
-    facts: ["10L+", "20L+", "₹40 Cr+"],
+    facts: [
+      { label: "Edition", value: "Second" },
+      { label: "Duration", value: "9 days" },
+      { label: "Programme", value: "Book launches" },
+    ],
   },
   {
     year: 2025,
@@ -38,19 +45,22 @@ const chapters = [
     image: festival2025,
     imageAlt: "Children raising their hands at the festival’s Children’s Pavilion",
     credit: "National Book Trust, India",
-    facts: ["13L+", "30L+", "₹50 Cr+"],
+    facts: [
+      { label: "Edition", value: "Third" },
+      { label: "Duration", value: "9 days" },
+      { label: "Programme", value: "Author talks" },
+    ],
   },
   {
-    year: 2026,
+    year: festival2026.year,
     title: "A new chapter",
     dates: festival2026.dates,
-    summary: "The 2026 recap is awaiting publication.",
+    summary: "The fourth edition celebrates books, literature and reading. A recap will follow after the festival.",
   },
 ] as const;
 
 type Chapter = (typeof chapters)[number];
 const scrollSteps = chapters.length + 1;
-const factLabels = ["Visitors", "Books sold", "Sales value"];
 
 function PhotoPage({ chapter }: { chapter: Chapter }) {
   return (
@@ -76,9 +86,9 @@ function RecapPage({ chapter }: { chapter: Chapter }) {
       <p>{chapter.summary}</p>
       {"facts" in chapter ? (
         <dl className="festival-book__facts">
-          {chapter.facts.map((value, index) => (
-            <div key={value}>
-              <dt>{factLabels[index]}</dt>
+          {chapter.facts.map(({ label, value }) => (
+            <div key={label}>
+              <dt>{label}</dt>
               <dd>{value}</dd>
             </div>
           ))}
@@ -108,7 +118,7 @@ function Cover() {
         <br />
         Festival
       </strong>
-      <span>2023–2026</span>
+      <span>2023–{festival2026.year}</span>
     </div>
   );
 }

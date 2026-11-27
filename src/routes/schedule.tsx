@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { festivalPreviewMeta } from "@/lib/festival-preview";
+import { festival2026 } from "@/lib/festival";
 
 export const Route = createFileRoute("/schedule")({
   head: ({ match }) => ({
@@ -29,9 +30,9 @@ function Schedule() {
     <div className="festival-page">
       <section className="subpage-hero subpage-hero--saffron">
         <div className="subpage-hero__inner">
-          <p className="eyebrow">12—20 December 2026</p>
+          <p className="eyebrow">{festival2026.dates}</p>
           <h1>The <em>schedule.</em></h1>
-          <p className="subpage-hero__lead">A clear programme is worth waiting for.</p>
+          <p className="subpage-hero__lead">Programme and session updates for {festival2026.name}.</p>
         </div>
       </section>
       <section className="schedule-empty section-wrap" aria-live="polite">
@@ -40,8 +41,8 @@ function Schedule() {
           <p className="eyebrow">Official update</p>
           <h2>Sessions haven’t been announced yet.</h2>
           <p>
-            No speakers, stages or session times are listed until the programme is approved. Please
-            check back for confirmed details.
+            Confirmed session titles, times, stages and speakers will appear here after organiser
+            approval.
           </p>
         </div>
       </section>

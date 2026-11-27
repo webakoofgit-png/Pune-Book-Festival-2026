@@ -1,10 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, BookOpen } from "lucide-react";
+import { ArrowRight, BookOpen, Clock } from "lucide-react";
 
+import shushingBoy from "@/assets/shantata/shushing-boy.webp";
 import { Button } from "@/components/ui/button";
 import { festival2026, getShantataPhase, type ShantataPhase } from "@/lib/festival";
 import { festivalPreviewMeta } from "@/lib/festival-preview";
+
+const { shantata } = festival2026;
 
 export const Route = createFileRoute("/shantata-2026")({
   head: ({ match }) => ({
@@ -13,13 +16,12 @@ export const Route = createFileRoute("/shantata-2026")({
       { title: "Shantata 2026 | Pune Book Festival" },
       {
         name: "description",
-        content:
-          "Join the Shantata reading hour on 3 December 2026, 11 AM–12 PM IST. Choose a book and read wherever you are.",
+        content: `Join the Shantata reading hour on ${shantata.date}, ${shantata.hours}. Choose a book and read wherever you are.`,
       },
       { property: "og:title", content: "Shantata 2026 | Pune Book Festival" },
       {
         property: "og:description",
-        content: "शांतता... पुणेकर वाचत आहेत — a shared reading hour on 3 December 2026.",
+        content: `${shantata.name} — a shared reading hour on ${shantata.date}.`,
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -47,26 +49,31 @@ function Shantata2026() {
       <section className="shantata-hero">
         <div className="shantata-hero__inner">
           <div className="shantata-hero__copy">
-            <p className="eyebrow eyebrow--light">Pune Book Festival 2026 presents</p>
+            <p className="eyebrow eyebrow--light">{festival2026.name} presents</p>
             <h1 lang="mr">शांतता...<br />पुणेकर वाचत आहेत</h1>
             <p className="shantata-hero__translation">Silence… Pune is reading.</p>
-            <p className="shantata-hero__statement">
-              One city. One hour. Everyone, wherever they are, with a book.
+            <p className="shantata-hero__statement" lang="mr">
+              {shantata.marathiDate} · {shantata.marathiHours} · वाचनाचा लोकोत्सव
             </p>
             <div className="shantata-hero__date">
               <span>{phaseLabel}</span>
-              <time dateTime="2026-12-03">{festival2026.shantata.date}</time>
-              <strong>{festival2026.shantata.hours}</strong>
+              <time dateTime={new Date(shantata.startsAt).toISOString()}>{shantata.date}</time>
+              <strong>{shantata.hours}</strong>
             </div>
           </div>
           <div className="reading-hour-art" aria-hidden="true">
             <div className="reading-hour-art__ring" />
             <div className="reading-hour-art__book">
-              <BookOpen />
+              <img src={shushingBoy} alt="" width={420} height={550} decoding="async" />
               <span>एक तास<br />एक पुस्तक</span>
             </div>
-            <span className="reading-hour-art__note">11:00—12:00</span>
-            <span className="reading-hour-art__seal">READ<br />TOGETHER</span>
+            <span className="reading-hour-art__note">
+              <Clock /> {shantata.hours}
+            </span>
+            <span className="reading-hour-art__seal">
+              <BookOpen />
+              <span>Read<br />together</span>
+            </span>
           </div>
         </div>
       </section>
@@ -77,8 +84,8 @@ function Shantata2026() {
           <p className="eyebrow">A moment for reading</p>
           <h2>Make room for a story.</h2>
           <p>
-            On 3 December, readers across Pune are invited to pause for one hour and read. At home,
-            at school, at work or wherever the day finds you—bring a book and join in.
+            On {shantata.date}, set aside an hour for a book of your choice. Read at home, at school
+            or college, in a library or at work, and join Pune in celebrating reading.
           </p>
         </div>
         <div className="shantata-intro__stamp" aria-hidden="true">
@@ -101,7 +108,7 @@ function Shantata2026() {
             </div>
             <ol className="participate-steps">
               <li><span>01</span><p>Choose a book you want to read.</p></li>
-              <li><span>02</span><p>Read wherever you are, from 11 AM to 12 PM IST.</p></li>
+              <li><span>02</span><p>Read wherever you are during the reading hour, {shantata.hours}.</p></li>
               <li><span>03</span><p>Share photos only through approved channels and with consent.</p></li>
             </ol>
           </div>

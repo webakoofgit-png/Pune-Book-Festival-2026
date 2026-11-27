@@ -28,7 +28,7 @@ export function SiteHeader() {
           <img className="festival-brand__mark" src={festivalLogo} alt="" width={230} height={90} />
           <span className="festival-brand__name">
             <strong>Pune Book Festival</strong>
-            <span>12—20 December 2026</span>
+            <span>{festival2026.dates}</span>
           </span>
         </Link>
 
@@ -86,7 +86,9 @@ export function SiteHeader() {
             className="announcement-strip__link"
             onClick={() => setMenuOpen(false)}
           >
-            Join the reading hour <ArrowRight aria-hidden="true" />
+            <span className="announcement-strip__link-label">Join the reading hour</span>
+            <span className="announcement-strip__link-short">Join in</span>
+            <ArrowRight aria-hidden="true" />
           </Link>
         </div>
       )}

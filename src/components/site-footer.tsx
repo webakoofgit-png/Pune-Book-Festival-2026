@@ -20,7 +20,7 @@ export function SiteFooter() {
           <Link to="/shantata-2026">Shantata</Link>
           <Link to="/visit">Visit</Link>
         </nav>
-        <p className="site-footer__note">Official programme details will be shared when approved.</p>
+        <p className="site-footer__note">Organised by {festival2026.organiser}.</p>
       </div>
     </footer>
   );

@@ -17,7 +17,7 @@ export const Route = createFileRoute("/visit")({
       { property: "og:title", content: "Plan Your Visit | Pune Book Festival 2026" },
       {
         property: "og:description",
-        content: "Pune Book Festival runs 12–20 December 2026 at Fergusson College Ground, Pune.",
+        content: `${festival2026.name} runs ${festival2026.dates} at ${festival2026.venue}.`,
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -45,11 +45,10 @@ function Visit() {
           <dl className="detail-list detail-list--large">
             <div><dt>Dates</dt><dd>{festival2026.dates}</dd></div>
             <div><dt>Hours</dt><dd>{festival2026.hours}</dd></div>
-            <div><dt>Venue</dt><dd>{festival2026.venue}</dd></div>
+            <div><dt>Venue</dt><dd>{festival2026.venue}, {festival2026.venueRegion}</dd></div>
           </dl>
           <p className="approval-note">
-            Directions, entry policy, transport, parking and accessibility details will be added
-            after organiser confirmation.
+            Entry, directions, transport, parking and accessibility details will be announced once confirmed.
           </p>
           <Link to="/festival/2026" className="text-link">
             Festival information <ArrowRight aria-hidden="true" />
