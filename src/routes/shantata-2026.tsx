@@ -1,7 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, BookOpen, Clock } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, Clock, Instagram } from "lucide-react";
 
+import chooseBook from "@/assets/shantata/choose-book.webp";
+import readingBoy from "@/assets/shantata/reading-boy.webp";
+import readingBooks from "@/assets/shantata/reading-books.webp";
+import sharingPhotos from "@/assets/shantata/sharing-photos.webp";
 import shushingBoy from "@/assets/shantata/shushing-boy.webp";
 import { Button } from "@/components/ui/button";
 import { festival2026, getShantataPhase, type ShantataPhase } from "@/lib/festival";
@@ -78,18 +82,42 @@ function Shantata2026() {
         </div>
       </section>
 
-      <section className="shantata-intro section-wrap">
-        <div className="section-index">01 <span>THE IDEA</span></div>
+      <section className="shantata-intro section-wrap" aria-labelledby="shantata-intro-title">
         <div className="shantata-intro__body">
           <p className="eyebrow">A moment for reading</p>
-          <h2>Make room for a story.</h2>
+          <h2 id="shantata-intro-title">Make room <span>for a story.</span></h2>
           <p>
             On {shantata.date}, set aside an hour for a book of your choice. Read at home, at school
             or college, in a library or at work, and join Pune in celebrating reading.
           </p>
+          <a
+            className="shantata-intro__instagram"
+            href={festival2026.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span className="shantata-intro__instagram-icon" aria-hidden="true">
+              <Instagram size={18} />
+            </span>
+            <span>Campaign updates on Instagram</span>
+            <ArrowUpRight className="shantata-intro__instagram-arrow" size={16} aria-hidden="true" />
+          </a>
         </div>
-        <div className="shantata-intro__stamp" aria-hidden="true">
-          <span>03</span><span>DEC</span><span>2026</span>
+        <div className="shantata-intro__books">
+          <img src={readingBooks} alt="" width={1200} height={800} loading="lazy" />
+          <img
+            className="shantata-intro__pink-book"
+            src={readingBooks}
+            alt=""
+            width={1200}
+            height={800}
+            loading="lazy"
+          />
+          <div className="shantata-intro__book-date">
+            <BookOpen aria-hidden="true" />
+            <p>{shantata.date}</p>
+            <span>{shantata.hours}</span>
+          </div>
         </div>
       </section>
 
@@ -102,21 +130,32 @@ function Shantata2026() {
       ) : (
         <section className="participate-band">
           <div className="participate-band__inner">
-            <div>
+            <div className="participate-band__heading">
               <p className="eyebrow eyebrow--light">How to participate</p>
               <h2>Three simple steps.</h2>
             </div>
             <ol className="participate-steps">
-              <li><span>01</span><p>Choose a book you want to read.</p></li>
-              <li><span>02</span><p>Read wherever you are during the reading hour, {shantata.hours}.</p></li>
-              <li><span>03</span><p>Share photos only through approved channels and with consent.</p></li>
+              <li>
+                <img className="participate-steps__image" src={chooseBook} alt="" width={256} height={256} loading="lazy" />
+                <p><strong>Choose a book</strong> you want to read.</p>
+              </li>
+              <li>
+                <img className="participate-steps__image" src={readingBoy} alt="" width={256} height={256} loading="lazy" />
+                <p>
+                  <strong>Read wherever you are</strong> during the reading hour,{" "}
+                  <span>{shantata.hours}</span>.
+                </p>
+              </li>
+              <li>
+                <img className="participate-steps__image" src={sharingPhotos} alt="" width={256} height={256} loading="lazy" />
+                <p><strong>Share photos</strong> only through approved channels and with consent.</p>
+              </li>
             </ol>
           </div>
         </section>
       )}
 
       <section className="campaign-faq section-wrap">
-        <div className="section-index">02 <span>GOOD TO KNOW</span></div>
         <div className="campaign-faq__content">
           <p className="eyebrow">Shantata, clearly</p>
           <h2>Before you join.</h2>

@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { Instagram } from "lucide-react";
 
 import { festival2026 } from "@/lib/festival";
 
@@ -19,6 +20,15 @@ export function SiteFooter() {
           <Link to="/schedule">Schedule</Link>
           <Link to="/shantata-2026">Shantata</Link>
           <Link to="/visit">Visit</Link>
+          <a
+            className="site-footer__social"
+            href={festival2026.instagramUrl}
+            aria-label="Pune Book Festival on Instagram"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Instagram aria-hidden="true" />
+          </a>
         </nav>
         <p className="site-footer__note">Organised by {festival2026.organiser}.</p>
       </div>

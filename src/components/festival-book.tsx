@@ -243,7 +243,7 @@ export function FestivalBook() {
                 aria-label={chapter ? `${chapter.year} festival chapter` : undefined}
                 aria-hidden={!chapter || undefined}
               >
-                <PhotoPage chapter={chapter ?? chapters[0]} />
+                {chapter && <PhotoPage chapter={chapter} />}
                 <RecapPage chapter={chapter ?? chapters[0]} />
               </article>
               {nextChapter && (

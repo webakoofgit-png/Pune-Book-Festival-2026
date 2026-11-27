@@ -10,6 +10,7 @@ export const festival2026 = {
   venueRegion: "Maharashtra, India",
   organiser: "National Book Trust, India",
   organiserAffiliation: "Ministry of Education, Government of India",
+  instagramUrl: "https://www.instagram.com/punebookfestival/",
   tagline: "Where Stories Come Alive",
   shantata: {
     name: "शांतता... पुणेकर वाचत आहेत",

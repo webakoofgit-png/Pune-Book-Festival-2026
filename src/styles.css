@@ -476,9 +476,13 @@
     box-shadow: 0 4px #cab79a, 0 7px #e7d8bd;
   }
 
+  .festival-book__spread > .festival-book__paper--right {
+    grid-column: 2;
+  }
+
   .festival-book__volume[data-page="0"] .festival-book__binding,
   .festival-book__volume[data-page="0"] .festival-book__spread {
-    clip-path: inset(0 0 0 calc((1 - var(--opening)) * 50%) round 7px);
+    clip-path: inset(0 0 0 50% round 7px);
   }
 
   .festival-book__paper {
@@ -1071,6 +1075,7 @@
 
   .site-footer__nav {
     display: flex;
+    align-items: center;
     flex-wrap: wrap;
     justify-content: flex-end;
     gap: 12px 20px;
@@ -1084,6 +1089,20 @@
 
   .site-footer__nav a:hover {
     color: var(--festival-saffron);
+  }
+
+  .site-footer__social {
+    display: inline-grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border: 1px solid color-mix(in oklab, var(--festival-paper) 38%, transparent);
+    border-radius: 50%;
+  }
+
+  .site-footer__social svg {
+    width: 17px;
+    height: 17px;
   }
 
   .site-footer__note {
@@ -1152,9 +1171,7 @@
   .edition-overview,
   .about-story,
   .visit-details,
-  .schedule-empty,
-  .shantata-intro,
-  .campaign-faq {
+  .schedule-empty {
     display: grid;
     grid-template-columns: 150px minmax(0, 1fr) 180px;
     align-items: start;
@@ -1164,9 +1181,7 @@
   .edition-overview__body,
   .about-story__body,
   .visit-details__body,
-  .schedule-empty__body,
-  .shantata-intro__body,
-  .campaign-faq__content {
+  .schedule-empty__body {
     max-width: 800px;
   }
 
@@ -1183,8 +1198,7 @@
     gap: 18px;
   }
 
-  .detail-list dt,
-  .faq-list dt {
+  .detail-list dt {
     color: var(--muted-foreground);
     font-size: 12px;
     font-weight: 600;
@@ -1376,25 +1390,30 @@
 
   .shantata-hero__date {
     display: grid;
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto minmax(max-content, 1fr);
     align-items: center;
     max-width: 560px;
-    padding-top: 16px;
+    padding-top: 20px;
     border-top: 1px solid color-mix(in oklab, var(--festival-paper) 32%, transparent);
-    gap: 12px;
+    gap: clamp(14px, 2vw, 30px);
   }
 
   .shantata-hero__date span {
     color: var(--festival-coral);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
     text-transform: uppercase;
   }
 
   .shantata-hero__date time,
   .shantata-hero__date strong {
-    font-size: 12px;
+    font-size: clamp(14px, 1.25vw, 16px);
     font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .shantata-hero__date strong {
+    justify-self: end;
   }
 
   .reading-hour-art {
@@ -1495,47 +1514,150 @@
     height: 22px;
   }
 
-  .shantata-intro__stamp {
+  .shantata-intro.section-wrap {
     display: grid;
-    place-content: center;
-    width: 142px;
-    aspect-ratio: 1;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 42%);
+    align-items: center;
+    width: min(100% - clamp(28px, 5vw, 80px), 1440px);
+    gap: clamp(20px, 4vw, 64px);
+    padding-block: clamp(48px, 5.6vw, 82px);
+  }
+
+  .shantata-intro__body {
+    padding-inline-start: clamp(20px, 2.5vw, 40px);
+  }
+
+  .shantata-intro h2 span {
     color: var(--festival-wine);
-    border: 2px solid var(--festival-coral);
-    border-radius: 50%;
-    font-family: var(--font-display);
+  }
+
+  .shantata-intro__body > p:not(.eyebrow) {
+    margin-top: 12px;
+  }
+
+  .shantata-intro__books {
+    position: relative;
+    justify-self: center;
+    width: min(100%, 520px);
+    aspect-ratio: 15 / 7;
+    overflow: clip;
+    container-type: inline-size;
+  }
+
+  .shantata-intro__books img {
+    position: absolute;
+    top: -37%;
+    left: 0;
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Split the illustration at the gap so the pink book can scale independently. */
+  .shantata-intro__books img:first-child {
+    clip-path: inset(0 51.5% 0 0);
+  }
+
+  .shantata-intro__pink-book {
+    clip-path: inset(0 0 0 48.5%);
+    transform: scale(0.9, 0.75);
+    transform-origin: 49% 92.5%;
+  }
+
+  .shantata-intro__book-date {
+    position: absolute;
+    top: 53%;
+    left: 72.4%;
+    display: grid;
+    place-items: center;
+    width: 29%;
+    gap: clamp(4px, 1.6cqi, 8px);
+    color: #4d1026;
     text-align: center;
-    transform: rotate(9deg);
+    transform: translate(-50%, -50%);
   }
 
-  .shantata-intro__stamp span:first-child {
-    font-size: 44px;
-    line-height: 1;
+  .shantata-intro__book-date svg {
+    width: clamp(16px, 5cqi, 26px);
+    height: auto;
   }
 
-  .shantata-intro__stamp span:nth-child(2) {
-    font-size: 15px;
+  .shantata-intro__book-date p {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(14px, 4.8cqi, 25px);
+    line-height: 1.12;
+    text-wrap: balance;
   }
 
-  .shantata-intro__stamp span:last-child {
-    font-size: 11px;
+  .shantata-intro__book-date span {
+    font-size: clamp(10px, 2.65cqi, 14px);
+    font-weight: 700;
   }
 
-  .participate-band {
-    background: var(--festival-teal);
+  .shantata-intro__instagram {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    min-height: 46px;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 5px 14px 5px 5px;
+    border: 1px solid #d6aa67;
+    border-radius: 999px;
+    color: #68182d;
+    background: #ffe4ad;
+    box-shadow: 0 3px 8px rgb(104 24 45 / 12%);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.25;
+    text-decoration: none;
+  }
+
+  .shantata-intro__instagram-icon {
+    display: grid;
+    flex: none;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border-radius: 50%;
+    color: #fff;
+    background: linear-gradient(145deg, #7d246a, #a52251 60%, #a34421);
+  }
+
+  .shantata-intro__instagram-arrow {
+    flex: none;
+  }
+
+  .shantata-intro__instagram:hover {
+    background: #ffd387;
+  }
+
+  .shantata-intro__instagram:focus-visible {
+    outline: 2px solid #68182d;
+    outline-offset: 3px;
   }
 
   .participate-band__inner {
     display: grid;
-    grid-template-columns: 0.7fr 1fr;
-    align-items: start;
     width: min(100% - 48px, 1240px);
     margin-inline: auto;
-    padding-block: 82px;
-    gap: 54px;
+    padding-block: clamp(36px, 5vw, 64px);
+    gap: 24px;
+  }
+
+  .participate-band h2 {
+    color: #fff;
+  }
+
+  .participate-band__heading {
+    text-align: center;
   }
 
   .participate-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(16px, 3.5vw, 48px);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -1543,28 +1665,35 @@
 
   .participate-steps li {
     display: grid;
-    grid-template-columns: 46px 1fr;
-    align-items: baseline;
-    padding: 14px 0;
-    border-bottom: 1px solid color-mix(in oklab, var(--festival-paper) 28%, transparent);
-    gap: 14px;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(10px, 1.5vw, 18px);
   }
 
-  .participate-steps li:first-child {
-    border-top: 1px solid color-mix(in oklab, var(--festival-paper) 28%, transparent);
-  }
-
-  .participate-steps li span {
-    color: var(--festival-saffron);
-    font-family: var(--font-display);
-    font-size: 20px;
+  .participate-steps__image {
+    width: clamp(72px, 8.3vw, 114px);
+    aspect-ratio: 1;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 3px 6px rgb(0 0 0 / 22%));
   }
 
   .participate-steps li p {
     margin: 0;
-    color: var(--festival-paper);
-    font-size: 14px;
+    font-size: clamp(15px, 1.3vw, 17px);
     line-height: 1.6;
+  }
+
+  .participate-steps strong {
+    color: var(--festival-saffron);
+    font-family: var(--font-display);
+    font-size: 1.2em;
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  .participate-steps li p span {
+    white-space: nowrap;
   }
 
   .campaign-recap {
@@ -1579,6 +1708,11 @@
     font-size: 15px;
   }
 
+  .campaign-faq__content {
+    max-width: 800px;
+    margin-inline: auto;
+  }
+
   .faq-list {
     margin: 28px 0 0;
     border-top: 1px solid var(--festival-rule);
@@ -1586,16 +1720,23 @@
 
   .faq-list > div {
     display: grid;
-    grid-template-columns: 200px 1fr;
+    grid-template-columns: 200px minmax(0, 1fr);
     padding: 18px 0;
     border-bottom: 1px solid var(--festival-rule);
     gap: 20px;
   }
 
+  .faq-list dt {
+    color: var(--festival-ink);
+    font-size: clamp(16px, 1.2vw, 17px);
+    font-weight: 600;
+    line-height: 1.6;
+  }
+
   .faq-list dd {
     margin: 0;
     color: var(--muted-foreground);
-    font-size: 14px;
+    font-size: clamp(16px, 1.25vw, 18px);
     line-height: 1.6;
   }
 
@@ -1610,7 +1751,7 @@
   @media (max-width: 960px) {
     .site-nav { gap: 14px; }
     .site-nav__link { font-size: 14px; }
-    .edition-overview, .about-story, .visit-details, .schedule-empty, .shantata-intro, .campaign-faq { grid-template-columns: 110px minmax(0, 1fr) 130px; }
+    .edition-overview, .about-story, .visit-details, .schedule-empty { grid-template-columns: 110px minmax(0, 1fr) 130px; }
   }
 
   @media (max-width: 760px) {
@@ -1682,9 +1823,9 @@
     .edition-overview,
     .about-story,
     .visit-details,
-    .schedule-empty,
-    .shantata-intro,
-    .campaign-faq { grid-template-columns: 1fr; gap: 25px; }
+    .schedule-empty { grid-template-columns: 1fr; gap: 25px; }
+    .shantata-intro.section-wrap { grid-template-columns: 1fr; }
+    .shantata-intro__body { padding-inline-start: 0; }
     .programme-preview h2,
     .campaign-callout h2,
     .edition-overview h2,
@@ -1700,8 +1841,8 @@
     .shantata-band h2 { font-size: 27px; }
     .shantata-band__inner > div:nth-child(2) > p:last-child { font-size: clamp(12px, 3.4vw, 13px); }
     .programme-preview,
-    .programme-preview__inner,
-    .participate-band__inner { grid-template-columns: 1fr; gap: 26px; }
+    .programme-preview__inner { grid-template-columns: 1fr; gap: 26px; }
+    .participate-steps { grid-template-columns: 1fr; gap: 16px; }
     .programme-preview { width: min(100% - 36px, 1240px); padding-block: 62px; }
     .programme-preview--home { padding-block: 26px; gap: 12px; }
     .programme-preview__illustration { width: min(100%, 290px); }
@@ -1748,15 +1889,15 @@
       justify-items: center;
       width: min(100%, 315px);
       margin-inline: auto;
-      padding: 10px 12px;
+      padding: 12px 14px;
       border: 1px solid #ffd79940;
       border-radius: 12px;
       background: #42101666;
-      gap: 5px 12px;
+      gap: 7px 14px;
     }
     .shantata-hero__date span { grid-column: 1 / -1; }
     .shantata-hero__date strong {
-      padding-inline-start: 12px;
+      padding-inline-start: 14px;
       border-inline-start: 1px solid #ffd79940;
     }
     .reading-hour-art {
@@ -1784,10 +1925,7 @@
       font-size: 10px;
     }
     .reading-hour-art__note svg { width: 12px; height: 12px; }
-    .participate-band__inner { padding-block: 58px; }
     .faq-list > div { grid-template-columns: 1fr; gap: 7px; }
-    .shantata-intro__stamp { width: 100px; margin-left: 3px; }
-    .shantata-intro__stamp span:first-child { font-size: 32px; }
   }
 
   @media (max-width: 390px) {
