@@ -30,7 +30,10 @@ export function SiteFooter() {
             <Instagram aria-hidden="true" />
           </a>
         </nav>
-        <p className="site-footer__note">Organised by {festival2026.organiser}.</p>
+        <p className="site-footer__note">
+          © {festival2026.year} Pune Book Festival · {festival2026.venueName}. Designed &amp;
+          Developed By <a href="https://www.praaviconsultants.in/">Praavi Consultants</a>
+        </p>
       </div>
     </footer>
   );

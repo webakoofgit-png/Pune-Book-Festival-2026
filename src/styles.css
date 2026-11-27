@@ -1069,8 +1069,11 @@
   .site-footer__note {
     margin: 9px 0 0;
     color: color-mix(in oklab, var(--festival-paper) 70%, transparent);
-    font-size: 11px;
     line-height: 1.6;
+  }
+
+  .site-footer__detail {
+    font-size: 13px;
   }
 
   .site-footer__nav {
@@ -1083,7 +1086,7 @@
 
   .site-footer__nav a {
     color: var(--festival-paper);
-    font-size: 12px;
+    font-size: 14px;
     text-decoration: none;
   }
 
@@ -1109,6 +1112,14 @@
     grid-column: 1 / -1;
     padding-top: 16px;
     border-top: 1px solid color-mix(in oklab, var(--festival-paper) 24%, transparent);
+    font-size: clamp(13px, 1vw, 14px);
+    text-align: center;
+  }
+
+  .site-footer__note a {
+    color: var(--festival-saffron);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   .subpage-hero {

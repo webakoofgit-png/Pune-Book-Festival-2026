@@ -1,3 +1,5 @@
+const festivalVenueName = "Fergusson College Ground";
+
 export const festival2026 = {
   name: "Pune Book Festival 2026",
   year: 2026,
@@ -6,7 +8,8 @@ export const festival2026 = {
   dates: "12–20 December 2026",
   hours: "11 AM–8 PM IST",
   timeZone: "Asia/Kolkata",
-  venue: "Fergusson College Ground, Pune",
+  venueName: festivalVenueName,
+  venue: `${festivalVenueName}, Pune`,
   venueRegion: "Maharashtra, India",
   organiser: "National Book Trust, India",
   organiserAffiliation: "Ministry of Education, Government of India",
