@@ -1,11 +1,16 @@
 const festivalVenueName = "Fergusson College Ground";
+const festivalDateRange = "12–20";
+const festivalDateMonth = "December";
+const festivalYear = 2026;
 
 export const festival2026 = {
   name: "Pune Book Festival 2026",
-  year: 2026,
+  year: festivalYear,
   marathiName: "पुणे पुस्तक महोत्सव २०२६",
   edition: "Fourth edition",
-  dates: "12–20 December 2026",
+  dateRange: festivalDateRange,
+  dateMonth: festivalDateMonth,
+  dates: `${festivalDateRange} ${festivalDateMonth} ${festivalYear}`,
   hours: "11 AM–8 PM IST",
   timeZone: "Asia/Kolkata",
   venueName: festivalVenueName,

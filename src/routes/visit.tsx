@@ -1,6 +1,8 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, CalendarDays, Clock, Info, MapPin } from "lucide-react";
 
+import festivalEntrance from "@/assets/gallery/photo-11.webp";
+import { Button } from "@/components/ui/button";
 import { festival2026 } from "@/lib/festival";
 import { festivalPreviewMeta } from "@/lib/festival-preview";
 
@@ -30,29 +32,69 @@ export const Route = createFileRoute("/visit")({
 function Visit() {
   return (
     <div className="festival-page">
-      <section className="subpage-hero subpage-hero--coral">
+      <section className="subpage-hero visit-hero" aria-labelledby="visit-heading">
         <div className="subpage-hero__inner">
-          <p className="eyebrow eyebrow--light">Plan ahead</p>
-          <h1>Your visit, <em>in Pune.</em></h1>
-          <p className="subpage-hero__lead">The essential details for finding your way to the festival.</p>
+          <div>
+            <p className="eyebrow">Plan ahead</p>
+            <h1 id="visit-heading">Your visit, <em>in Pune.</em></h1>
+            <p className="subpage-hero__lead">
+              The essential details for finding your way to the festival.
+            </p>
+          </div>
+          <img
+            className="visit-hero__photo"
+            src={festivalEntrance}
+            alt="2024 Pune Book Festival entrance gate decorated with open books"
+            width={1280}
+            height={683}
+            fetchPriority="high"
+          />
         </div>
       </section>
-      <section className="visit-details section-wrap">
-        <div className="section-index">01 <span>WHEN & WHERE</span></div>
+      <section className="visit-details section-wrap" aria-labelledby="visit-dates-heading">
         <div className="visit-details__body">
-          <p className="eyebrow">Festival 2026</p>
-          <h2>Save the dates.</h2>
-          <dl className="detail-list detail-list--large">
-            <div><dt>Dates</dt><dd>{festival2026.dates}</dd></div>
-            <div><dt>Hours</dt><dd>{festival2026.hours}</dd></div>
-            <div><dt>Venue</dt><dd>{festival2026.venue}, {festival2026.venueRegion}</dd></div>
+          <div className="visit-details__labels">
+            <div className="section-index">01 <span>WHEN & WHERE</span></div>
+            <p className="eyebrow">Festival 2026</p>
+          </div>
+          <h2 id="visit-dates-heading">Save the dates.</h2>
+          <dl className="visit-facts">
+            <div className="visit-facts__date">
+              <dt>
+                <CalendarDays aria-hidden="true" /> Dates
+              </dt>
+              <dd>
+                <span className="visit-facts__date-range">{festival2026.dateRange}</span>{" "}
+                <span>{festival2026.dateMonth} {festival2026.year}</span>
+              </dd>
+            </div>
+            <div>
+              <dt>
+                <Clock aria-hidden="true" /> Hours
+              </dt>
+              <dd>{festival2026.hours}</dd>
+            </div>
+            <div>
+              <dt>
+                <MapPin aria-hidden="true" /> Venue
+              </dt>
+              <dd>{festival2026.venue}, {festival2026.venueRegion}</dd>
+            </div>
           </dl>
-          <p className="approval-note">
-            Entry, directions, transport, parking and accessibility details will be announced once confirmed.
-          </p>
-          <Link to="/festival/2026" className="text-link">
-            Festival information <ArrowRight aria-hidden="true" />
-          </Link>
+          <div className="visit-details__footer">
+            <p className="visit-details__note">
+              <Info aria-hidden="true" />
+              <span>
+                Entry, directions, transport, parking and accessibility details will be announced
+                once confirmed.
+              </span>
+            </p>
+            <Button asChild size="lg" className="shrink-0">
+              <Link to="/festival/2026">
+                Festival information <ArrowRight aria-hidden="true" />
+              </Link>
+            </Button>
+          </div>
         </div>
       </section>
     </div>

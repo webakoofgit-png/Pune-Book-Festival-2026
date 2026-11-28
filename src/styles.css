@@ -226,15 +226,19 @@
   .festival-brand {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
     color: var(--festival-ink);
     text-decoration: none;
   }
 
   .festival-brand__mark {
     flex: none;
-    width: clamp(92px, 14vw, 144px);
+    /* Trim the transparent right edge of the 230 × 90 logo. */
+    width: clamp(70px, 10.6vw, 109px);
     height: auto;
+    aspect-ratio: 174 / 90;
+    object-fit: cover;
+    object-position: left;
   }
 
   .festival-brand__name {
@@ -249,8 +253,10 @@
   }
 
   .festival-brand__name span {
-    color: var(--muted-foreground);
-    font-size: 12px;
+    color: var(--festival-wine);
+    font-family: var(--font-display);
+    font-size: 14px;
+    letter-spacing: 0.02em;
   }
 
   .site-nav {
@@ -1238,8 +1244,65 @@
     background: var(--festival-teal);
   }
 
-  .subpage-hero--coral {
-    background: var(--festival-coral);
+  .visit-hero,
+  .visit-facts__date {
+    --visit-primary-accent: var(--festival-saffron);
+  }
+
+  .dark :is(.visit-hero, .visit-facts__date) {
+    --visit-primary-accent: var(--primary-foreground);
+  }
+
+  .visit-hero {
+    color: var(--primary-foreground);
+    background: var(--primary);
+    border-bottom: 1px solid var(--festival-rule);
+  }
+
+  .visit-hero .subpage-hero__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: center;
+    gap: clamp(24px, 5vw, 72px);
+    min-height: 0;
+    padding-block: clamp(32px, 5vw, 72px);
+  }
+
+  .visit-hero .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--visit-primary-accent);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+
+  .visit-hero .eyebrow::before {
+    width: 22px;
+    height: 2px;
+    background: currentColor;
+    content: "";
+  }
+
+  .visit-hero h1 {
+    font-size: clamp(42px, 5.4vw, 76px);
+  }
+
+  .visit-hero h1 em {
+    display: block;
+    color: var(--visit-primary-accent);
+  }
+
+  .visit-hero .subpage-hero__lead {
+    max-width: 38ch;
+    color: inherit;
+  }
+
+  .visit-hero__photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
   }
 
   .subpage-hero--saffron {
@@ -1258,7 +1321,6 @@
 
   .edition-overview,
   .about-story,
-  .visit-details,
   .schedule-empty {
     display: grid;
     grid-template-columns: 150px minmax(0, 1fr) 180px;
@@ -1268,7 +1330,6 @@
 
   .edition-overview__body,
   .about-story__body,
-  .visit-details__body,
   .schedule-empty__body {
     max-width: 800px;
   }
@@ -1327,7 +1388,6 @@
   }
 
   .about-story__body > p:not(.eyebrow),
-  .visit-details__body > p:not(.eyebrow),
   .schedule-empty__body > p:not(.eyebrow),
   .shantata-intro__body > p:not(.eyebrow) {
     max-width: 680px;
@@ -1419,17 +1479,132 @@
     object-fit: contain;
   }
 
-  .detail-list--large > div {
-    grid-template-columns: 160px 1fr;
-    padding-block: 19px;
+  .visit-details__body {
+    max-width: 760px;
+    margin-inline: auto;
   }
 
-  .detail-list--large dd {
-    font-size: 18px;
+  .visit-details__labels {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px 20px;
+    margin-bottom: 15px;
   }
 
-  .visit-details__body .text-link {
-    margin-top: 15px;
+  .visit-details__labels .section-index,
+  .visit-details__labels .section-index span,
+  .visit-details__labels .eyebrow {
+    font-size: 13px;
+  }
+
+  .visit-details__labels .eyebrow {
+    margin: 0;
+  }
+
+  .visit-details h2 {
+    text-align: center;
+  }
+
+  .visit-facts {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 12px clamp(20px, 3vw, 32px);
+    margin: 28px 0 0;
+  }
+
+  .visit-facts > div {
+    display: grid;
+    align-content: center;
+    gap: 10px;
+    padding: clamp(18px, 2.4vw, 32px);
+    border: 1px solid var(--festival-rule);
+    border-radius: 16px;
+    background: var(--card);
+  }
+
+  .visit-facts dt {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--festival-wine);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .visit-facts svg,
+  .visit-details__note svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+  }
+
+  .visit-facts dd {
+    margin: 0;
+    font-size: clamp(16px, 2vw, 20px);
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .visit-facts > .visit-facts__date {
+    grid-row: span 2;
+    justify-self: center;
+    justify-items: center;
+    width: min(100%, 250px);
+    min-height: 218px;
+    gap: 12px;
+    padding: 24px 16px 52px;
+    border: 0;
+    border-radius: 8px 8px 0 0;
+    color: var(--primary-foreground);
+    background: var(--primary);
+    text-align: center;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 28px), 0 100%);
+  }
+
+  .visit-facts__date dt {
+    color: var(--visit-primary-accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .visit-facts__date dd {
+    display: grid;
+    gap: 6px;
+  }
+
+  .visit-facts__date-range {
+    font-family: var(--font-display);
+    font-size: clamp(46px, 5vw, 72px);
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  .visit-details__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    margin-top: 16px;
+  }
+
+  .visit-details__note {
+    display: flex;
+    flex: 1 1 23rem;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: var(--muted);
+    color: var(--muted-foreground);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .visit-details__note svg {
+    color: var(--festival-teal);
   }
 
   .schedule-empty__body > p:last-child {
@@ -1839,7 +2014,7 @@
   @media (max-width: 960px) {
     .site-nav { gap: 14px; }
     .site-nav__link { font-size: 14px; }
-    .edition-overview, .about-story, .visit-details, .schedule-empty { grid-template-columns: 110px minmax(0, 1fr) 130px; }
+    .edition-overview, .about-story, .schedule-empty { grid-template-columns: 110px minmax(0, 1fr) 130px; }
   }
 
   @media (max-width: 760px) {
@@ -1860,7 +2035,6 @@
     }
 
     .site-header__inner { gap: 12px; }
-    .festival-brand { gap: 8px; }
     .site-nav {
       position: absolute;
       top: calc(100% + 1px);
@@ -1910,8 +2084,9 @@
     .section-wrap { padding-block: 64px; }
     .edition-overview,
     .about-story,
-    .visit-details,
     .schedule-empty { grid-template-columns: 1fr; gap: 25px; }
+    .visit-facts { grid-template-columns: minmax(0, 1fr); }
+    .visit-facts > .visit-facts__date { grid-row: auto; }
     .shantata-intro.section-wrap { grid-template-columns: 1fr; }
     .shantata-intro__body { padding-inline-start: 0; }
     .programme-preview h2,
@@ -1946,10 +2121,9 @@
     .subpage-hero__inner { min-height: 300px; padding-block: 66px 54px; }
     .subpage-hero h1 { font-size: 48px; }
     .subpage-hero__lead { font-size: 15px; }
-    .detail-list > div,
-    .detail-list--large > div { grid-template-columns: 100px 1fr; gap: 12px; }
+    .visit-hero .subpage-hero__inner { grid-template-columns: minmax(0, 1fr); }
+    .detail-list > div { grid-template-columns: 100px 1fr; gap: 12px; }
     .detail-list dd { font-size: 13px; }
-    .detail-list--large dd { font-size: 15px; }
     .shantata-hero__inner {
       grid-template-columns: minmax(0, 1fr);
       justify-items: center;
