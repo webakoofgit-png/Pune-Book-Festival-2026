@@ -140,14 +140,6 @@ function About() {
           </p>
         </div>
       </section>
-      <nav className="section-wrap festival-archive__section" aria-label="About the festival">
-        <div className="festival-archive__source-links">
-          <Link to="/about/$topic" params={{ topic: "our-story" }} className="text-link">Our Story</Link>
-          <Link to="/about/$topic" params={{ topic: "vision" }} className="text-link">Our Vision</Link>
-          <Link to="/about/$topic" params={{ topic: "committee" }} className="text-link">Festival Organisation</Link>
-          <Link to="/about/$topic" params={{ topic: "partners" }} className="text-link">Festival Partners</Link>
-        </div>
-      </nav>
       <section className="about-feature section-wrap" aria-labelledby="about-rajesh-pande">
         <img
           className="about-feature__image"

@@ -164,16 +164,21 @@ function Index() {
         />
       </section>
 
-      <section className="section-wrap festival-archive__section" aria-labelledby="visitor-shortcuts">
-        <h2 id="visitor-shortcuts">Find your way around the festival</h2>
-        <nav className="festival-archive__source-links" aria-label="Festival shortcuts">
-          <Link className="text-link" to="/schedule">View Schedule <ArrowRight aria-hidden="true" /></Link>
-          <Link className="text-link" to="/visit/$section" params={{ section: "map" }}>Map &amp; directions <ArrowRight aria-hidden="true" /></Link>
-          <Link className="text-link" to="/authors">Authors &amp; Speakers <ArrowRight aria-hidden="true" /></Link>
-          <Link className="text-link" to="/exhibitors">Exhibitors <ArrowRight aria-hidden="true" /></Link>
-          <Link className="text-link" to="/litfest">Pune Lit Fest <ArrowRight aria-hidden="true" /></Link>
-          <Link className="text-link" to="/initiatives/$initiative" params={{ initiative: "childrens-corner" }}>Children’s Corner <ArrowRight aria-hidden="true" /></Link>
-        </nav>
+      <section
+        className="bg-festival-wine-dark text-white [&_h2]:text-white [&_a]:text-white"
+        aria-labelledby="visitor-shortcuts"
+      >
+        <div className="section-wrap festival-archive__section">
+          <h2 id="visitor-shortcuts">Find your way around the festival</h2>
+          <nav className="festival-archive__source-links" aria-label="Festival shortcuts">
+            <Link className="text-link" to="/schedule">View Schedule <ArrowRight aria-hidden="true" /></Link>
+            <Link className="text-link" to="/visit/$section" params={{ section: "map" }}>Map &amp; directions <ArrowRight aria-hidden="true" /></Link>
+            <Link className="text-link" to="/authors">Authors &amp; Speakers <ArrowRight aria-hidden="true" /></Link>
+            <Link className="text-link" to="/exhibitors">Exhibitors <ArrowRight aria-hidden="true" /></Link>
+            <Link className="text-link" to="/litfest">Pune Lit Fest <ArrowRight aria-hidden="true" /></Link>
+            <Link className="text-link" to="/initiatives/$initiative" params={{ initiative: "childrens-corner" }}>Children’s Corner <ArrowRight aria-hidden="true" /></Link>
+          </nav>
+        </div>
       </section>
 
       <section className="festival-archive__tint" aria-labelledby="home-achievements">
