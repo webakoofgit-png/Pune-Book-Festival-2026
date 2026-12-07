@@ -157,38 +157,6 @@ export const visitorPages = {
       },
     ],
   },
-  faq: {
-    title: t("Visitor FAQs", "भेटीबद्दल वारंवार विचारले जाणारे प्रश्न"),
-    intro: t(
-      "Dates, opening hours, directions and programme information.",
-      "तारखा, वेळा, मार्ग आणि कार्यक्रमांची माहिती.",
-    ),
-    sections: [
-      {
-        title: t("When is the festival?", "महोत्सव कधी आहे?"),
-        text: t(
-          `${festival2026.dates}, ${festival2026.hours} daily.`,
-          `${festival2026.marathiDates}, दररोज ${festival2026.marathiHours}.`,
-        ),
-      },
-      {
-        title: t("Where is the venue?", "महोत्सव कुठे आहे?"),
-        text: t(festival2026.venue, "फर्ग्युसन महाविद्यालयाचे मैदान, पुणे"),
-        url: directionsUrl,
-        linkLabel: t("Get directions", "मार्ग पाहा"),
-      },
-      {
-        title: t(
-          "Where will registration and entry rules appear?",
-          "नोंदणी आणि प्रवेशाचे नियम कुठे दिसतील?",
-        ),
-        text: t(
-          "Look for the organiser’s visitor updates on Plan Your Visit and session details on the schedule page.",
-          "प्रवेशासाठी ‘भेटीचे नियोजन’ आणि सत्रांसाठी कार्यक्रमपत्रिका पृष्ठावरील आयोजकांच्या सूचना पाहा.",
-        ),
-      },
-    ],
-  },
 } satisfies Record<string, ResourcePage>;
 
 export const newsArticles = {

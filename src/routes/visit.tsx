@@ -102,7 +102,7 @@ function Visit() {
         <ul className="festival-archive__results">
           <li><h3><Link to="/visit/$section" params={{ section: "map" }}>Map &amp; directions</Link></h3><p>Find the festival grounds and check the status of the site map.</p></li>
           <li><h3><Link to="/visit/$section" params={{ section: "facilities" }}>On-site facilities</Link></h3><p>Find directions and visitor advisory updates.</p></li>
-          <li><h3><Link to="/visit/$section" params={{ section: "faq" }}>Visitor FAQs</Link></h3><p>Answers about opening hours, location and entry updates.</p></li>
+          <li><h3><Link to="/visit/faq">Visitor FAQs</Link></h3><p>Answers about opening hours, location and entry updates.</p></li>
         </ul>
       </section>
     </div>

@@ -1,6 +1,7 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, CalendarDays, Clock, MapPin } from "lucide-react";
 
+import festivalGrounds from "@/assets/gallery/photo-3.webp";
 import { Button } from "@/components/ui/button";
 import { festival2026 } from "@/lib/festival";
 import { festivalPreviewMeta } from "@/lib/festival-preview";
@@ -56,35 +57,37 @@ function Festival2026() {
         </div>
       </section>
 
-      <section className="edition-overview section-wrap">
-        <div className="section-index">01 <span>THE EDITION</span></div>
+      <section className="edition-overview section-wrap" aria-labelledby="edition-overview-title">
         <div className="edition-overview__body">
-          <p className="eyebrow">Save the dates</p>
-          <h2>See you in Pune.</h2>
-          <dl className="detail-list">
-            <div><dt>Dates</dt><dd>{festival2026.dates}</dd></div>
-            <div><dt>Hours</dt><dd>{festival2026.hours}</dd></div>
-            <div><dt>Venue</dt><dd>{festival2026.venue}</dd></div>
+          <h2 id="edition-overview-title">See you in Pune.</h2>
+          <p className="edition-overview__date">
+            <span>{festival2026.dateRange}</span> {festival2026.dateMonth} {festival2026.year}
+          </p>
+          <dl className="edition-overview__facts">
+            <div><dt><Clock aria-hidden="true" /> Daily hours</dt><dd>{festival2026.hours}</dd></div>
+            <div><dt><MapPin aria-hidden="true" /> Venue</dt><dd>{festival2026.venue}</dd></div>
           </dl>
+          <Button asChild><Link to="/visit">Plan your visit <ArrowRight aria-hidden="true" /></Link></Button>
         </div>
+        <figure className="edition-overview__photo">
+          <img src={festivalGrounds} alt="Aerial view of the Pune Book Festival exhibition tents" width={1600} height={900} loading="lazy" decoding="async" />
+          <figcaption>From the festival photo archive</figcaption>
+        </figure>
       </section>
 
-      <section className="programme-preview programme-preview--subpage">
-        <div className="section-wrap programme-preview__inner">
+      <section className="programme-update" aria-labelledby="programme-update-title">
+        <div className="section-wrap programme-update__inner">
+          <span className="programme-update__icon" aria-hidden="true"><CalendarDays /></span>
           <div>
-            <div className="section-index">02 <span>PROGRAMME</span></div>
-            <p className="eyebrow">Confirmed details only</p>
-            <h2>Programme updates</h2>
-          </div>
-          <div className="programme-preview__notice">
-            <p className="programme-preview__status">Announcement pending</p>
+            <p className="eyebrow eyebrow--light">Schedule announcement pending</p>
+            <h2 id="programme-update-title">Programme updates</h2>
             <p>
-              The schedule will list confirmed sessions, speakers, stages and times once approved.
+              Once confirmed, session times, speakers and stages will be listed in the schedule.
             </p>
-            <Button asChild variant="outline">
-              <Link to="/schedule">View schedule updates <ArrowRight aria-hidden="true" /></Link>
-            </Button>
           </div>
+          <Button asChild className="button-paper">
+            <Link to="/schedule">View schedule updates <ArrowRight aria-hidden="true" /></Link>
+          </Button>
         </div>
       </section>
 

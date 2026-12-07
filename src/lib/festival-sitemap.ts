@@ -20,6 +20,7 @@ export const sitemapSections = [
       "/authors",
       "/litfest",
       "/visit",
+      "/visit/faq",
       "/exhibitors",
       "/participate",
       "/contact",

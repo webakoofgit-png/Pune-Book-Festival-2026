@@ -38,6 +38,7 @@ import { Route as NewsIndexRouteImport } from './routes/news.index'
 import { Route as NewsSlugRouteImport } from './routes/news.$slug'
 import { Route as RecapYearRouteImport } from './routes/recap.$year'
 import { Route as VisitSectionRouteImport } from './routes/visit_.$section'
+import { Route as VisitFaqRouteImport } from './routes/visit_.faq'
 import { Route as AchievementsWorldRecordsIndexRouteImport } from './routes/achievements.world-records.index'
 import { Route as Festival2026ProgrammeRouteImport } from './routes/festival.2026_.$programme'
 import { Route as AchievementsWorldRecordsYearSlugRouteImport } from './routes/achievements.world-records.$year.$slug'
@@ -187,6 +188,11 @@ const VisitSectionRoute = VisitSectionRouteImport.update({
   path: '/visit/$section',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VisitFaqRoute = VisitFaqRouteImport.update({
+  id: '/visit_/faq',
+  path: '/visit/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AchievementsWorldRecordsIndexRoute =
   AchievementsWorldRecordsIndexRouteImport.update({
     id: '/achievements/world-records/',
@@ -231,6 +237,7 @@ export interface FileRoutesByFullPath {
   '/news/$slug': typeof NewsSlugRoute
   '/recap/$year': typeof RecapYearRoute
   '/visit/$section': typeof VisitSectionRoute
+  '/visit/faq': typeof VisitFaqRoute
   '/achievements/': typeof AchievementsIndexRoute
   '/editions/': typeof EditionsIndexRoute
   '/initiatives/': typeof InitiativesIndexRoute
@@ -265,6 +272,7 @@ export interface FileRoutesByTo {
   '/news/$slug': typeof NewsSlugRoute
   '/recap/$year': typeof RecapYearRoute
   '/visit/$section': typeof VisitSectionRoute
+  '/visit/faq': typeof VisitFaqRoute
   '/achievements': typeof AchievementsIndexRoute
   '/editions': typeof EditionsIndexRoute
   '/initiatives': typeof InitiativesIndexRoute
@@ -300,6 +308,7 @@ export interface FileRoutesById {
   '/news/$slug': typeof NewsSlugRoute
   '/recap/$year': typeof RecapYearRoute
   '/visit_/$section': typeof VisitSectionRoute
+  '/visit_/faq': typeof VisitFaqRoute
   '/achievements/': typeof AchievementsIndexRoute
   '/editions/': typeof EditionsIndexRoute
   '/initiatives/': typeof InitiativesIndexRoute
@@ -336,6 +345,7 @@ export interface FileRouteTypes {
     | '/news/$slug'
     | '/recap/$year'
     | '/visit/$section'
+    | '/visit/faq'
     | '/achievements/'
     | '/editions/'
     | '/initiatives/'
@@ -370,6 +380,7 @@ export interface FileRouteTypes {
     | '/news/$slug'
     | '/recap/$year'
     | '/visit/$section'
+    | '/visit/faq'
     | '/achievements'
     | '/editions'
     | '/initiatives'
@@ -404,6 +415,7 @@ export interface FileRouteTypes {
     | '/news/$slug'
     | '/recap/$year'
     | '/visit_/$section'
+    | '/visit_/faq'
     | '/achievements/'
     | '/editions/'
     | '/initiatives/'
@@ -439,6 +451,7 @@ export interface RootRouteChildren {
   NewsSlugRoute: typeof NewsSlugRoute
   RecapYearRoute: typeof RecapYearRoute
   VisitSectionRoute: typeof VisitSectionRoute
+  VisitFaqRoute: typeof VisitFaqRoute
   AchievementsIndexRoute: typeof AchievementsIndexRoute
   EditionsIndexRoute: typeof EditionsIndexRoute
   InitiativesIndexRoute: typeof InitiativesIndexRoute
@@ -653,6 +666,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VisitSectionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/visit_/faq': {
+      id: '/visit_/faq'
+      path: '/visit/faq'
+      fullPath: '/visit/faq'
+      preLoaderRoute: typeof VisitFaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/achievements/world-records/': {
       id: '/achievements/world-records/'
       path: '/achievements/world-records'
@@ -703,6 +723,7 @@ const rootRouteChildren: RootRouteChildren = {
   NewsSlugRoute: NewsSlugRoute,
   RecapYearRoute: RecapYearRoute,
   VisitSectionRoute: VisitSectionRoute,
+  VisitFaqRoute: VisitFaqRoute,
   AchievementsIndexRoute: AchievementsIndexRoute,
   EditionsIndexRoute: EditionsIndexRoute,
   InitiativesIndexRoute: InitiativesIndexRoute,

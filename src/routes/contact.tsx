@@ -18,7 +18,7 @@ function Page() {
   const lang = Route.useSearch().lang ?? "en";
   return (
     <FestivalResource page={page} lang={lang}>
-      <Link to="/visit/$section" params={{ section: "faq" }} className="text-link">
+      <Link to="/visit/faq" search={lang === "mr" ? { lang } : {}} className="text-link">
         {lang === "mr" ? "भेटीबद्दल प्रश्न" : "Visitor FAQs"}
       </Link>
     </FestivalResource>
