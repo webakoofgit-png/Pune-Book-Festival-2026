@@ -15,6 +15,7 @@ import { Route as ScheduleRouteImport } from './routes/schedule'
 import { Route as Shantata2026RouteImport } from './routes/shantata-2026'
 import { Route as VisitRouteImport } from './routes/visit'
 import { Route as Festival2026RouteImport } from './routes/festival.2026'
+import { Route as RecapYearRouteImport } from './routes/recap.$year'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -46,6 +47,11 @@ const Festival2026Route = Festival2026RouteImport.update({
   path: '/festival/2026',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RecapYearRoute = RecapYearRouteImport.update({
+  id: '/recap/$year',
+  path: '/recap/$year',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -54,6 +60,7 @@ export interface FileRoutesByFullPath {
   '/shantata-2026': typeof Shantata2026Route
   '/visit': typeof VisitRoute
   '/festival/2026': typeof Festival2026Route
+  '/recap/$year': typeof RecapYearRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -62,6 +69,7 @@ export interface FileRoutesByTo {
   '/shantata-2026': typeof Shantata2026Route
   '/visit': typeof VisitRoute
   '/festival/2026': typeof Festival2026Route
+  '/recap/$year': typeof RecapYearRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -71,6 +79,7 @@ export interface FileRoutesById {
   '/shantata-2026': typeof Shantata2026Route
   '/visit': typeof VisitRoute
   '/festival/2026': typeof Festival2026Route
+  '/recap/$year': typeof RecapYearRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -81,6 +90,7 @@ export interface FileRouteTypes {
     | '/shantata-2026'
     | '/visit'
     | '/festival/2026'
+    | '/recap/$year'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -89,6 +99,7 @@ export interface FileRouteTypes {
     | '/shantata-2026'
     | '/visit'
     | '/festival/2026'
+    | '/recap/$year'
   id:
     | '__root__'
     | '/'
@@ -97,6 +108,7 @@ export interface FileRouteTypes {
     | '/shantata-2026'
     | '/visit'
     | '/festival/2026'
+    | '/recap/$year'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -106,6 +118,7 @@ export interface RootRouteChildren {
   Shantata2026Route: typeof Shantata2026Route
   VisitRoute: typeof VisitRoute
   Festival2026Route: typeof Festival2026Route
+  RecapYearRoute: typeof RecapYearRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -152,6 +165,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Festival2026RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/recap/$year': {
+      id: '/recap/$year'
+      path: '/recap/$year'
+      fullPath: '/recap/$year'
+      preLoaderRoute: typeof RecapYearRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -162,6 +182,7 @@ const rootRouteChildren: RootRouteChildren = {
   Shantata2026Route: Shantata2026Route,
   VisitRoute: VisitRoute,
   Festival2026Route: Festival2026Route,
+  RecapYearRoute: RecapYearRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

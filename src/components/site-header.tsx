@@ -1,10 +1,17 @@
 import { useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 
 import festivalLogo from "@/assets/logos/pune-book-festival-logo.webp";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { festival2026 } from "@/lib/festival";
+import { festivalRecapYears } from "@/lib/festival-recaps";
 
 const navItems = [
   { label: "Festival 2026", to: "/festival/2026" as const },
@@ -15,7 +22,7 @@ const navItems = [
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const isHome = useLocation({ select: (location) => location.pathname === "/" });
+  const pathname = useLocation({ select: (location) => location.pathname });
   const { shantata } = festival2026;
 
   return (
@@ -62,6 +69,27 @@ export function SiteHeader() {
               {item.label}
             </Link>
           ))}
+          <DropdownMenu modal={false}>
+            <DropdownMenuTrigger
+              className={`site-nav__link site-nav__recap${pathname.startsWith("/recap/") ? " site-nav__link--active" : ""}`}
+            >
+              Recap <ChevronDown aria-hidden="true" size={15} />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start" sideOffset={8}>
+              {festivalRecapYears.map((year) => (
+                <DropdownMenuItem key={year} asChild>
+                  <Link
+                    to="/recap/$year"
+                    params={{ year }}
+                    activeProps={{ className: "font-bold" }}
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    {year} Recap
+                  </Link>
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
           <Button asChild size="sm" className="site-nav__visit text-sm">
             <Link to="/visit" onClick={() => setMenuOpen(false)}>
               Plan your visit
@@ -69,7 +97,7 @@ export function SiteHeader() {
           </Button>
         </nav>
       </div>
-      {isHome && (
+      {pathname === "/" && (
         <div className="announcement-strip">
           <p>
             <span lang="mr">{shantata.name}</span>

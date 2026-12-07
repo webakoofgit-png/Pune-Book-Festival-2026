@@ -1,56 +1,11 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 
 import logo from "@/assets/logos/pune-book-festival-logo.webp";
-import festival2023 from "@/assets/recap/2023-festival.jpg";
-import festival2024 from "@/assets/gallery/photo-13.webp";
-import festival2025 from "@/assets/recap/2025-childrens-pavilion.webp";
 import { festival2026 } from "@/lib/festival";
+import { festivalRecaps } from "@/lib/festival-recaps";
 
 const chapters = [
-  {
-    year: 2023,
-    title: "The first chapter",
-    dates: "16–24 December 2023",
-    summary: "Pune’s first edition brought readers, publishers and authors to Fergusson College.",
-    image: festival2023,
-    imageAlt: "Visitors outside the Pune Book Festival exhibition in 2023",
-    credit: "National Book Trust, India",
-    facts: [
-      { label: "Visitors", value: "5 lakh+" },
-      { label: "Stalls", value: "About 250" },
-      { label: "Guinness records", value: "4" },
-    ],
-  },
-  {
-    year: 2024,
-    title: "The next chapter",
-    dates: "14–22 December 2024",
-    summary:
-      "The second edition brought authors, literary conversations and cultural performances to Pune.",
-    image: festival2024,
-    imageAlt: "Readers browsing the exhibition stalls in the festival photo archive",
-    credit: "Festival photo archive",
-    facts: [
-      { label: "Edition", value: "Second" },
-      { label: "Duration", value: "9 days" },
-      { label: "Programme", value: "Book launches" },
-    ],
-  },
-  {
-    year: 2025,
-    title: "Joy of Reading",
-    dates: "13–21 December 2025",
-    summary:
-      "The third edition featured author conversations, a Children’s Pavilion and Books on Wheels.",
-    image: festival2025,
-    imageAlt: "Children raising their hands at the festival’s Children’s Pavilion",
-    credit: "National Book Trust, India",
-    facts: [
-      { label: "Edition", value: "Third" },
-      { label: "Duration", value: "9 days" },
-      { label: "Programme", value: "Author talks" },
-    ],
-  },
+  ...festivalRecaps,
   {
     year: festival2026.year,
     title: "A new chapter",

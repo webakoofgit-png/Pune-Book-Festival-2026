@@ -292,6 +292,17 @@
     transform: scaleX(1);
   }
 
+  .site-nav__recap {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+  }
+
+  .site-nav__recap[data-state="open"] svg {
+    transform: rotate(180deg);
+  }
+
   .skip-link {
     position: absolute;
     z-index: 50;
@@ -1244,6 +1255,123 @@
     background: var(--festival-teal);
   }
 
+  .recap-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(28px, 5vw, 72px);
+    padding-block: clamp(40px, 6vw, 78px);
+  }
+
+  .recap-hero__dates {
+    margin-top: 16px;
+    font-weight: 600;
+  }
+
+  .recap-hero__photo {
+    margin: 0;
+  }
+
+  .recap-hero__photo img {
+    width: 100%;
+    aspect-ratio: 8 / 5;
+    object-fit: cover;
+    border-radius: 4px;
+  }
+
+  .recap-hero__photo figcaption {
+    margin-top: 8px;
+    font-size: 12px;
+    text-align: right;
+  }
+
+  .recap-content {
+    padding-block: clamp(32px, 6vw, 72px);
+  }
+
+  .recap-facts,
+  .recap-highlights {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .recap-facts {
+    margin: 0 0 clamp(36px, 6vw, 72px);
+    padding-block: 20px;
+    border-block: 1px solid var(--festival-rule);
+  }
+
+  .recap-facts > div {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 4px;
+  }
+
+  .recap-facts dd {
+    margin: 0;
+    color: var(--festival-wine);
+    font: 600 clamp(24px, 3.5vw, 44px) / 1.1 var(--font-display);
+  }
+
+  .recap-content h2 {
+    font: 600 clamp(26px, 3.6vw, 42px) / 1.12 var(--font-display);
+  }
+
+  .recap-highlights {
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .recap-highlights li {
+    padding-top: 14px;
+    border-top: 2px solid var(--festival-coral);
+  }
+
+  .recap-highlights h3 {
+    margin-bottom: 8px;
+    font: 600 24px / 1.16 var(--font-display);
+  }
+
+  .recap-highlights p {
+    line-height: 1.65;
+  }
+
+  .recap-sources,
+  .recap-editions {
+    margin-top: 36px;
+    padding-top: 16px;
+    border-top: 1px solid var(--festival-rule);
+  }
+
+  .recap-sources h2 {
+    font-size: 24px;
+  }
+
+  .recap-sources ul {
+    margin: 8px 0 0;
+    padding-left: 20px;
+    list-style: disc;
+  }
+
+  .recap-sources a,
+  .recap-editions a {
+    color: var(--festival-wine);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .recap-editions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+  }
+
+  .recap-editions a[aria-current="page"] {
+    font-weight: 700;
+  }
+
   .visit-hero,
   .visit-facts__date {
     --visit-primary-accent: var(--festival-saffron);
@@ -2048,6 +2176,7 @@
     }
     .site-nav--open { display: flex; flex-direction: column; }
     .site-nav__link { padding: 10px 4px; font-size: 15px; }
+    .site-nav__recap { justify-content: space-between; text-align: left; }
     .site-nav__visit { align-self: flex-start; margin-top: 3px; }
     .announcement-strip { gap: clamp(12px, 4vw, 24px); padding-inline: 14px; }
     .announcement-strip p { min-width: 0; flex-direction: column; align-items: flex-start; gap: 2px; }
@@ -2121,6 +2250,9 @@
     .subpage-hero__inner { min-height: 300px; padding-block: 66px 54px; }
     .subpage-hero h1 { font-size: 48px; }
     .subpage-hero__lead { font-size: 15px; }
+    .subpage-hero__inner.recap-hero { grid-template-columns: minmax(0, 1fr); padding-block: 36px; }
+    .recap-highlights { grid-template-columns: minmax(0, 1fr); }
+    .recap-facts { gap: 12px; }
     .visit-hero .subpage-hero__inner { grid-template-columns: minmax(0, 1fr); }
     .detail-list > div { grid-template-columns: 100px 1fr; gap: 12px; }
     .detail-list dd { font-size: 13px; }
