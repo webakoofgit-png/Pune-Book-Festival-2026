@@ -1138,62 +1138,88 @@
 
   .site-footer__inner {
     display: grid;
-    grid-template-columns: minmax(260px, 1fr) auto;
-    align-items: end;
-    padding-block: 48px;
-    gap: 24px 36px;
-  }
-
-  .site-footer__eyebrow {
-    margin: 0 0 10px;
-    color: var(--festival-saffron);
-    font-size: 10px;
-    font-weight: 700;
-    text-transform: uppercase;
+    grid-template-columns: minmax(235px, 1fr) minmax(0, 2fr);
+    align-items: start;
+    padding-block: 48px 22px;
+    gap: 32px clamp(24px, 6vw, 84px);
   }
 
   .site-footer__title {
-    margin: 0;
     font-family: var(--font-display);
     font-size: 28px;
+    line-height: 1.2;
   }
 
-  .site-footer__detail,
+  .site-footer__details,
   .site-footer__note {
-    margin: 9px 0 0;
-    color: color-mix(in oklab, var(--festival-paper) 70%, transparent);
+    color: color-mix(in oklab, var(--festival-paper) 78%, transparent);
     line-height: 1.6;
   }
 
-  .site-footer__detail {
-    font-size: 13px;
+  .site-footer__details {
+    display: grid;
+    gap: 7px;
+    margin-block: 16px;
+    font-size: 14px;
+  }
+
+  .site-footer__details li {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+  }
+
+  .site-footer__details svg {
+    width: 16px;
+    height: 16px;
+    align-self: center;
+    flex: none;
+    color: var(--festival-saffron);
   }
 
   .site-footer__nav {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 12px 20px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .site-footer__nav h2 {
+    margin-bottom: 9px;
+    color: var(--festival-saffron);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .site-footer__nav ul {
+    display: grid;
+    gap: 3px;
   }
 
   .site-footer__nav a {
+    display: inline-block;
+    padding-block: 4px;
     color: var(--festival-paper);
     font-size: 14px;
     text-decoration: none;
   }
 
-  .site-footer__nav a:hover {
+  .site-footer__nav a:is(:hover, :focus-visible, [aria-current="page"]),
+  .site-footer__title:is(:hover, :focus-visible),
+  .site-footer__social:is(:hover, :focus-visible) {
     color: var(--festival-saffron);
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 
   .site-footer__social {
-    display: inline-grid;
-    width: 36px;
-    height: 36px;
-    place-items: center;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 5px 12px;
     border: 1px solid color-mix(in oklab, var(--festival-paper) 38%, transparent);
-    border-radius: 50%;
+    border-radius: 6px;
+    font-size: 13px;
   }
 
   .site-footer__social svg {
@@ -1202,11 +1228,14 @@
   }
 
   .site-footer__note {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 18px;
     grid-column: 1 / -1;
     padding-top: 16px;
     border-top: 1px solid color-mix(in oklab, var(--festival-paper) 24%, transparent);
     font-size: clamp(13px, 1vw, 14px);
-    text-align: center;
   }
 
   .site-footer__note a {
@@ -2900,13 +2929,20 @@
     font-weight: 700;
   }
 
+  .shantata-intro__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 18px;
+    margin-top: 16px;
+  }
+
   .shantata-intro__instagram {
     display: inline-flex;
     align-items: center;
     max-width: 100%;
     min-height: 46px;
     gap: 10px;
-    margin-top: 12px;
     padding: 5px 14px 5px 5px;
     border: 1px solid #d6aa67;
     border-radius: 999px;
@@ -3163,9 +3199,7 @@
     .about-archive h2,
     .participate-band h2,
     .shantata-next h2 { font-size: 32px; }
-    .site-footer__inner { grid-template-columns: 1fr; align-items: start; padding-block: 38px; }
-    .site-footer__nav { justify-content: flex-start; }
-    .site-footer__note { grid-column: auto; }
+    .site-footer__inner { grid-template-columns: minmax(0, 1fr); padding-block: 32px 20px; }
     .subpage-hero__inner { min-height: 300px; padding-block: 66px 54px; }
     .subpage-hero h1 { font-size: 48px; }
     .subpage-hero__lead { font-size: 15px; }
@@ -3242,6 +3276,7 @@
   }
 
   @media (max-width: 390px) {
+    .site-footer__nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     .site-header__inner,
     .site-footer__inner,
     .section-wrap,

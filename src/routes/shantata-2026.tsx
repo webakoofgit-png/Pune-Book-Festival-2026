@@ -84,19 +84,23 @@ function Shantata2026() {
               ? `The ${shantata.date} reading hour invited Pune to put aside an hour for a book of their choice, wherever they were.`
               : `On ${shantata.date}, set aside an hour for a book of your choice. Read at home, at school or college, in a library or at work, and join Pune in celebrating reading.`}
           </p>
-          <a className="text-link" href={shantata.announcementUrl}>Read the updated date announcement</a>
-          <a
-            className="shantata-intro__instagram"
-            href={festival2026.instagramUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span className="shantata-intro__instagram-icon" aria-hidden="true">
-              <Instagram size={18} />
-            </span>
-            <span>Campaign updates on Instagram</span>
-            <ArrowUpRight className="shantata-intro__instagram-arrow" size={16} aria-hidden="true" />
-          </a>
+          <div className="shantata-intro__links">
+            <a className="text-link" href={shantata.announcementUrl}>
+              Read the updated date announcement
+            </a>
+            <a
+              className="shantata-intro__instagram"
+              href={festival2026.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span className="shantata-intro__instagram-icon" aria-hidden="true">
+                <Instagram size={18} />
+              </span>
+              <span>Campaign updates on Instagram</span>
+              <ArrowUpRight className="shantata-intro__instagram-arrow" size={16} aria-hidden="true" />
+            </a>
+          </div>
         </div>
         <div className="shantata-intro__books">
           <img src={readingBooks} alt="" width={1200} height={800} loading="lazy" />
