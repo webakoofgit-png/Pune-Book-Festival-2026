@@ -12,10 +12,12 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { festival2026 } from "@/lib/festival";
 import { festivalRecapYears } from "@/lib/festival-recaps";
+import { useShantataPhase } from "@/hooks/use-shantata-phase";
 
 const navItems = [
   { label: "Festival 2026", to: "/festival/2026" as const },
   { label: "About", to: "/about" as const },
+  { label: "Achievements", to: "/achievements" as const },
   { label: "Schedule", to: "/schedule" as const },
   { label: "Shantata", to: "/shantata-2026" as const },
 ];
@@ -24,6 +26,7 @@ export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = useLocation({ select: (location) => location.pathname });
   const { shantata } = festival2026;
+  const phase = useShantataPhase();
 
   return (
     <header className="site-header">
@@ -43,7 +46,7 @@ export function SiteHeader() {
           type="button"
           variant="ghost"
           size="icon"
-          className="hidden [@media(max-width:760px)]:inline-flex"
+          className="hidden [@media(max-width:840px)]:inline-flex"
           aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={menuOpen}
           aria-controls="festival-navigation"
@@ -88,6 +91,9 @@ export function SiteHeader() {
                   </Link>
                 </DropdownMenuItem>
               ))}
+              <DropdownMenuItem asChild>
+                <Link to="/editions" onClick={() => setMenuOpen(false)}>All editions</Link>
+              </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
           <Button asChild size="sm" className="site-nav__visit text-sm">
@@ -114,8 +120,8 @@ export function SiteHeader() {
             className="announcement-strip__link"
             onClick={() => setMenuOpen(false)}
           >
-            <span className="announcement-strip__link-label">Join the reading hour</span>
-            <span className="announcement-strip__link-short">Join in</span>
+            <span className="announcement-strip__link-label">{phase === "complete" ? "Reading hour recap" : "Join the reading hour"}</span>
+            <span className="announcement-strip__link-short">{phase === "complete" ? "Recap" : "Join in"}</span>
             <ArrowRight aria-hidden="true" />
           </Link>
         </div>

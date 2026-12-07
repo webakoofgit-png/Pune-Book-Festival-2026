@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, BookOpen, Clock, Instagram } from "lucide-react";
 
@@ -8,7 +7,8 @@ import readingBooks from "@/assets/shantata/reading-books.webp";
 import sharingPhotos from "@/assets/shantata/sharing-photos.webp";
 import shushingBoy from "@/assets/shantata/shushing-boy.webp";
 import { Button } from "@/components/ui/button";
-import { festival2026, getShantataPhase, type ShantataPhase } from "@/lib/festival";
+import { useShantataPhase } from "@/hooks/use-shantata-phase";
+import { festival2026 } from "@/lib/festival";
 import { festivalPreviewMeta } from "@/lib/festival-preview";
 
 const { shantata } = festival2026;
@@ -36,14 +36,7 @@ export const Route = createFileRoute("/shantata-2026")({
 });
 
 function Shantata2026() {
-  const [phase, setPhase] = useState<ShantataPhase | null>(null);
-
-  useEffect(() => {
-    const updatePhase = () => setPhase(getShantataPhase(new Date()));
-    updatePhase();
-    const interval = window.setInterval(updatePhase, 60_000);
-    return () => window.clearInterval(interval);
-  }, []);
+  const phase = useShantataPhase();
 
   const phaseLabel =
     phase === "live" ? "Reading hour in progress" : phase === "complete" ? "Reading hour complete" : "A shared reading hour";
@@ -87,9 +80,11 @@ function Shantata2026() {
           <p className="eyebrow">A moment for reading</p>
           <h2 id="shantata-intro-title">Make room <span>for a story.</span></h2>
           <p>
-            On {shantata.date}, set aside an hour for a book of your choice. Read at home, at school
-            or college, in a library or at work, and join Pune in celebrating reading.
+            {phase === "complete"
+              ? `The ${shantata.date} reading hour invited Pune to put aside an hour for a book of their choice, wherever they were.`
+              : `On ${shantata.date}, set aside an hour for a book of your choice. Read at home, at school or college, in a library or at work, and join Pune in celebrating reading.`}
           </p>
+          <a className="text-link" href={shantata.announcementUrl}>Read the updated date announcement</a>
           <a
             className="shantata-intro__instagram"
             href={festival2026.instagramUrl}

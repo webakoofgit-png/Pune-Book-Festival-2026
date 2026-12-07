@@ -24,6 +24,20 @@ export const Route = createFileRoute("/festival/2026")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "https://www.punebookfestival.org/festival/2026" }],
+    scripts: [{
+      type: "application/ld+json",
+      children: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Event",
+        name: festival2026.name,
+        startDate: festival2026.startsOn,
+        endDate: festival2026.endsOn,
+        eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+        location: { "@type": "Place", name: festival2026.venueName, address: { "@type": "PostalAddress", addressLocality: "Pune", addressRegion: "Maharashtra", addressCountry: "IN" } },
+        organizer: { "@type": "Organization", name: festival2026.organiser, url: "https://www.nbtindia.gov.in/" },
+        url: "https://www.punebookfestival.org/festival/2026",
+      }).replaceAll("<", "\\u003c"),
+    }],
   }),
   component: Festival2026,
 });
@@ -71,6 +85,20 @@ function Festival2026() {
               <Link to="/schedule">View schedule updates <ArrowRight aria-hidden="true" /></Link>
             </Button>
           </div>
+        </div>
+      </section>
+
+      <section className="section-wrap festival-archive__section" aria-labelledby="edition-tracks">
+        <h2 id="edition-tracks">Festival programmes</h2>
+        <ul className="festival-archive__results">
+          <li><h3><Link to="/litfest">Pune Lit Fest</Link></h3><p>Literary conversations and the previous edition’s programme.</p></li>
+          <li><h3><Link to="/festival/2026/$programme" params={{ programme: "book-launches" }}>Book launches</Link></h3><p>Programme information and highlights from past launches.</p></li>
+          <li><h3><Link to="/initiatives/$initiative" params={{ initiative: "childrens-corner" }}>Children’s Corner</Link></h3><p>Storytelling and creative activities for young readers.</p></li>
+          <li><h3><Link to="/festival/2026/$programme" params={{ programme: "cultural-programmes" }}>Cultural programmes</Link></h3><p>Discover the festival’s processions and performances.</p></li>
+        </ul>
+        <div className="festival-archive__source-links">
+          <Link to="/authors" className="text-link">Authors and speakers <ArrowRight aria-hidden="true" /></Link>
+          <Link to="/participate" className="text-link">Take part <ArrowRight aria-hidden="true" /></Link>
         </div>
       </section>
 

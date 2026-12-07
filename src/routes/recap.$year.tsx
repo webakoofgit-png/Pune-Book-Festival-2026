@@ -2,6 +2,7 @@ import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 
 import { festival2026 } from "@/lib/festival";
 import { festivalRecaps, festivalRecapYears } from "@/lib/festival-recaps";
+import { festivalRecords } from "@/lib/festival-records";
 
 export const Route = createFileRoute("/recap/$year")({
   loader: ({ params }) => {
@@ -28,6 +29,7 @@ export const Route = createFileRoute("/recap/$year")({
 
 function FestivalRecap() {
   const recap = Route.useLoaderData();
+  const records = festivalRecords.filter(({ year }) => year === recap.year);
 
   return (
     <article className="festival-page">
@@ -69,6 +71,18 @@ function FestivalRecap() {
           ))}
         </ul>
         <div className="recap-sources">
+          <h2>World records from {recap.year}</h2>
+          <ul>
+            {records.map((record) => (
+              <li key={record.slug}>
+                <Link to="/achievements/world-records/$year/$slug" params={{ year: String(record.year), slug: record.slug }}>
+                  {record.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="recap-sources">
           <h2>From the archive</h2>
           <ul>
             {recap.sources.map(({ label, url }) => (
@@ -79,6 +93,7 @@ function FestivalRecap() {
           </ul>
         </div>
         <nav className="recap-editions" aria-label="Festival recaps by year">
+          <Link to="/editions">All editions</Link>
           {festivalRecapYears.map((year) => (
             <Link key={year} to="/recap/$year" params={{ year }}>
               {year} Recap

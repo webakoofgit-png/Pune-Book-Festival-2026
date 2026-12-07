@@ -1,12 +1,6 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
-
-import banner1 from "@/assets/banners/banner-1.webp";
-import banner2 from "@/assets/banners/banner-2.webp";
-import banner3 from "@/assets/banners/banner-3.webp";
-import banner4 from "@/assets/banners/banner-4.webp";
-import banner5 from "@/assets/banners/banner-5.webp";
 import photo1 from "@/assets/gallery/photo-1.webp";
 import photo2 from "@/assets/gallery/photo-2.webp";
 import photo3 from "@/assets/gallery/photo-3.webp";
@@ -63,12 +57,44 @@ const festivalPhotos = [
   { src: rajeshPande, alt: "Portrait of Rajesh Pande" },
 ];
 
-const festivalBanners = [
-  { src: banner1, alt: "Pune Book Festival banner with a photograph of the exhibition" },
-  { src: banner2, alt: "Devendra Fadnavis inaugurates Pune Book Festival" },
-  { src: banner3, alt: "Group presenting an award at the festival" },
-  { src: banner4, alt: "Lens of the Pune Book Festival banner featuring festival rangoli" },
-  { src: banner5, alt: "The Cultural Stage at Pune Book Festival" },
+const achievements = [
+  {
+    title: "Guinness World Records",
+    description: "Four records in 2023 and a record album of 11 lakh+ book photos in 2024.",
+  },
+  {
+    title: "Economic Impact",
+    description: "In 2024, 600+ stalls brought in over ₹40 crore in book sales.",
+  },
+  {
+    title: "Cultural Impact",
+    description: "Multilingual books, author talks, book launches and cultural performances.",
+  },
+  {
+    title: "2025 Festival Highlights",
+    description: "12.5 lakh visits, 30 lakh books sold and over ₹50 crore in sales.",
+  },
+];
+
+const values = [
+  {
+    title: "Inclusivity",
+    description:
+      "We celebrate writing in many languages and forms, and welcome readers and writers from every background.",
+    icon: "🌍",
+  },
+  {
+    title: "Innovation",
+    description:
+      "Through V-Blogs, author interviews and book reviews, readers can discover new voices beyond the festival grounds.",
+    icon: "💡",
+  },
+  {
+    title: "Community",
+    description:
+      "We bring readers, writers and booksellers together to build a lasting literary community in Pune.",
+    icon: "🤝",
+  },
 ];
 
 const archiveLogos = [
@@ -114,20 +140,120 @@ function About() {
           </p>
         </div>
       </section>
-      <section className="about-story section-wrap">
-        <div className="section-index">01 <span>OUR PURPOSE</span></div>
-        <div className="about-story__body">
-          <p className="eyebrow">Since 2023</p>
-          <h2>Reading belongs to everyone.</h2>
+      <nav className="section-wrap festival-archive__section" aria-label="About the festival">
+        <div className="festival-archive__source-links">
+          <Link to="/about/$topic" params={{ topic: "our-story" }} className="text-link">Our Story</Link>
+          <Link to="/about/$topic" params={{ topic: "vision" }} className="text-link">Our Vision</Link>
+          <Link to="/about/$topic" params={{ topic: "committee" }} className="text-link">Festival Organisation</Link>
+          <Link to="/about/$topic" params={{ topic: "partners" }} className="text-link">Festival Partners</Link>
+        </div>
+      </nav>
+      <section className="about-feature section-wrap" aria-labelledby="about-rajesh-pande">
+        <img
+          className="about-feature__image"
+          src={rajeshPande}
+          alt="Rajesh Pande"
+          width={1200}
+          height={675}
+          decoding="async"
+        />
+        <div className="about-feature__body">
+          <h2 id="about-rajesh-pande">About Mr. Rajesh Pande</h2>
           <p>
-            Pune Book Festival began in 2023 as a platform for books, literature and reading. It
-            brings publishers, authors, readers and institutions together.
+            Rajesh Pande helped establish Pune Book Festival and served as convenor for its inaugural
+            edition. He presented the idea to National Book Trust, India during Pune’s G20 Education
+            Working Group meeting in 2023.
+          </p>
+          <p>
+            The festival brought readers, authors and publishers to Fergusson College later that year.
+            Pande’s vision for the festival includes encouraging young readers and giving emerging
+            authors a platform to share their work.
+          </p>
+        </div>
+      </section>
+
+      <section
+        className="about-feature about-feature--achievements section-wrap"
+        aria-labelledby="about-achievements"
+      >
+        <div className="about-feature__body">
+          <h2 id="about-achievements">2023–2025 Achievements</h2>
+          <ul className="about-achievements">
+            {achievements.map(({ title, description }) => (
+              <li key={title}>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </li>
+            ))}
+          </ul>
+          <div className="flex flex-wrap gap-x-6 gap-y-3">
+            <Link to="/world-record" className="text-link">
+              Explore the world records <ArrowRight aria-hidden="true" />
+            </Link>
+            <Link to="/recap/$year" params={{ year: "2024" }} className="text-link">
+              Read the 2024 recap <ArrowRight aria-hidden="true" />
+            </Link>
+            <Link to="/recap/$year" params={{ year: "2025" }} className="text-link">
+              Read the 2025 recap <ArrowRight aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+        <img
+          className="about-feature__image"
+          src={photo11}
+          alt="Entrance to the 2024 Pune Book Festival at Fergusson College"
+          width={1280}
+          height={683}
+          loading="lazy"
+          decoding="async"
+        />
+      </section>
+
+      <section className="about-feature section-wrap" aria-labelledby="about-mission">
+        <img
+          className="about-feature__image"
+          src={missionPhoto}
+          alt="Globe and books on a wooden desk"
+          width={749}
+          height={498}
+          loading="lazy"
+          decoding="async"
+        />
+        <div className="about-feature__body">
+          <h2 id="about-mission">Our Mission</h2>
+          <p>
+            Pune Book Festival began in 2023 as a meeting place for readers, writers and publishers.
+            The festival brings together books in many languages and gives young readers and emerging
+            writers a place to discover and share stories.
+          </p>
+          <p>
+            Past editions have featured author talks and panels, writing workshops, storytelling and
+            puppet shows for children, and stalls run by publishers and independent booksellers.
           </p>
           <p className="approval-note">
             Organised by {festival2026.organiser}, under the {festival2026.organiserAffiliation}.
           </p>
         </div>
       </section>
+
+      <section className="about-values" aria-labelledby="about-values">
+        <div className="section-wrap">
+          <h2 id="about-values">Our Values</h2>
+          <p className="about-values__intro">The principles that guide our festival and community</p>
+          <ul className="about-values__list">
+            {values.map(({ title, description, icon }) => (
+              <li key={title}>
+                <span aria-hidden="true" className="about-values__icon">
+                  {icon}
+                </span>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <section id="festival-photos" className="about-archive" aria-labelledby="festival-photos-title">
         <div className="section-wrap about-archive__inner">
           <h2 id="festival-photos-title">Festival photo archive</h2>
@@ -139,16 +265,6 @@ function About() {
             ))}
           </ul>
           <details className="festival-archive-details">
-            <summary>Festival banners</summary>
-            <ul className="festival-banner-grid">
-              {festivalBanners.map(({ src, alt }) => (
-                <li key={src}>
-                  <img src={src} alt={alt} width={1920} height={682} loading="lazy" decoding="async" />
-                </li>
-              ))}
-            </ul>
-          </details>
-          <details className="festival-archive-details">
             <summary>Logos from the festival archive</summary>
             <ul className="festival-logo-grid">
               {archiveLogos.map(({ src, alt }) => (
@@ -158,6 +274,9 @@ function About() {
               ))}
             </ul>
           </details>
+          <a href="https://www.punebookfestival.org/videos.html" className="text-link mt-5">
+            Watch festival videos and V-Blogs <ArrowRight aria-hidden="true" />
+          </a>
         </div>
       </section>
       <section className="campaign-callout section-wrap">

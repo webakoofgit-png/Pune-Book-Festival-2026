@@ -5,9 +5,11 @@ import festivalGrounds from "@/assets/gallery/photo-3.webp";
 import childrenReading from "@/assets/programme/children-reading.webp";
 import shushingBoy from "@/assets/shantata/shushing-boy.webp";
 import { FestivalBook } from "@/components/festival-book";
+import { AchievementTiles, ArchiveImpact, EditionLinks } from "@/components/festival-archive";
 import { Button } from "@/components/ui/button";
 import { festival2026 } from "@/lib/festival";
 import { festivalPreviewMeta } from "@/lib/festival-preview";
+import { newsArticles } from "@/lib/festival-resources";
 
 const shantataDate = new Intl.DateTimeFormat("en-GB", {
   dateStyle: "medium",
@@ -160,6 +162,47 @@ function Index() {
           loading="lazy"
           decoding="async"
         />
+      </section>
+
+      <section className="section-wrap festival-archive__section" aria-labelledby="visitor-shortcuts">
+        <h2 id="visitor-shortcuts">Find your way around the festival</h2>
+        <nav className="festival-archive__source-links" aria-label="Festival shortcuts">
+          <Link className="text-link" to="/schedule">View Schedule <ArrowRight aria-hidden="true" /></Link>
+          <Link className="text-link" to="/visit/$section" params={{ section: "map" }}>Map &amp; directions <ArrowRight aria-hidden="true" /></Link>
+          <Link className="text-link" to="/authors">Authors &amp; Speakers <ArrowRight aria-hidden="true" /></Link>
+          <Link className="text-link" to="/exhibitors">Exhibitors <ArrowRight aria-hidden="true" /></Link>
+          <Link className="text-link" to="/litfest">Pune Lit Fest <ArrowRight aria-hidden="true" /></Link>
+          <Link className="text-link" to="/initiatives/$initiative" params={{ initiative: "childrens-corner" }}>Children’s Corner <ArrowRight aria-hidden="true" /></Link>
+        </nav>
+      </section>
+
+      <section className="festival-archive__tint" aria-labelledby="home-achievements">
+        <div className="section-wrap festival-archive__section">
+          <h2 id="home-achievements">Our Achievements</h2>
+          <ArchiveImpact lang="en" />
+          <AchievementTiles lang="en" limit={6} />
+          <div className="festival-archive__source-links"><Link className="text-link" to="/achievements">View all achievements <ArrowRight aria-hidden="true" /></Link></div>
+        </div>
+      </section>
+
+      <section className="section-wrap festival-archive__section" aria-labelledby="home-editions">
+        <h2 id="home-editions">The festival by year</h2>
+        <EditionLinks />
+      </section>
+
+      <section className="festival-archive__tint" aria-labelledby="home-news">
+        <div className="section-wrap festival-archive__section">
+          <h2 id="home-news">Latest festival news</h2>
+          <ul className="festival-archive__results">{Object.entries(newsArticles).map(([slug, news]) => <li key={slug}>
+            <p className="eyebrow"><time dateTime={news.date}>{new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(news.date))}</time></p>
+            <h3><Link to="/news/$slug" params={{ slug }}>{news.title.en}</Link></h3><p>{news.intro.en}</p>
+          </li>)}</ul>
+          <div className="festival-archive__source-links">
+            <Link className="text-link" to="/initiatives">Explore all initiatives <ArrowRight aria-hidden="true" /></Link>
+            <Link className="text-link" to="/news">Media Centre <ArrowRight aria-hidden="true" /></Link>
+            <Link className="text-link" to="/gallery">Photo Gallery <ArrowRight aria-hidden="true" /></Link>
+          </div>
+        </div>
       </section>
 
       <section className="visit-band">

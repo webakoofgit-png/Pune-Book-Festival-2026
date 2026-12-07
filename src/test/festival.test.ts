@@ -16,21 +16,21 @@ describe("Pune Book Festival 2026 published details", () => {
   });
 
   it("uses the announced Shantata date and hours", () => {
-    expect(festival2026.shantata.date).toBe("3 December 2026");
+    expect(festival2026.shantata.date).toBe("8 December 2026");
     expect(festival2026.shantata.hours).toBe("11 AM–12 PM IST");
   });
 });
 
 describe("Shantata campaign timing", () => {
-  it("is upcoming before 11 AM IST on 3 December 2026", () => {
-    expect(getShantataPhase(new Date("2026-12-03T05:29:59.000Z"))).toBe("upcoming");
+  it("is upcoming before 11 AM IST on 8 December 2026", () => {
+    expect(getShantataPhase(new Date("2026-12-08T05:29:59.000Z"))).toBe("upcoming");
   });
 
-  it("is live from 11 AM until noon IST on 3 December 2026", () => {
-    expect(getShantataPhase(new Date("2026-12-03T05:30:00.000Z"))).toBe("live");
+  it("is live from 11 AM until noon IST on 8 December 2026", () => {
+    expect(getShantataPhase(new Date("2026-12-08T05:30:00.000Z"))).toBe("live");
   });
 
-  it("switches to archive mode at noon IST on 3 December 2026", () => {
-    expect(getShantataPhase(new Date("2026-12-03T06:30:00.000Z"))).toBe("complete");
+  it("switches to archive mode at noon IST on 8 December 2026", () => {
+    expect(getShantataPhase(new Date("2026-12-08T06:30:00.000Z"))).toBe("complete");
   });
 });

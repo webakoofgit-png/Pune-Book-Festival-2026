@@ -1,5 +1,7 @@
 const festivalVenueName = "Fergusson College Ground";
-const festivalDateRange = "12–20";
+const festivalStartDay = 12;
+const festivalEndDay = 20;
+const festivalDateRange = `${festivalStartDay}–${festivalEndDay}`;
 const festivalDateMonth = "December";
 const festivalYear = 2026;
 
@@ -11,7 +13,11 @@ export const festival2026 = {
   dateRange: festivalDateRange,
   dateMonth: festivalDateMonth,
   dates: `${festivalDateRange} ${festivalDateMonth} ${festivalYear}`,
+  startsOn: `${festivalYear}-12-${festivalStartDay}`,
+  endsOn: `${festivalYear}-12-${festivalEndDay}`,
+  marathiDates: "१२–२० डिसेंबर २०२६",
   hours: "11 AM–8 PM IST",
+  marathiHours: "सकाळी ११ ते रात्री ८",
   timeZone: "Asia/Kolkata",
   venueName: festivalVenueName,
   venue: `${festivalVenueName}, Pune`,
@@ -19,15 +25,17 @@ export const festival2026 = {
   organiser: "National Book Trust, India",
   organiserAffiliation: "Ministry of Education, Government of India",
   instagramUrl: "https://www.instagram.com/punebookfestival/",
+  exhibitions: { email: "nbtexhibition3@gmail.com", phone: "+91 70651 92354" },
   tagline: "Where Stories Come Alive",
   shantata: {
     name: "शांतता... पुणेकर वाचत आहेत",
-    date: "3 December 2026",
+    date: "8 December 2026",
     hours: "11 AM–12 PM IST",
-    marathiDate: "३ डिसेंबर २०२६",
+    marathiDate: "८ डिसेंबर २०२६",
     marathiHours: "सकाळी ११ ते दुपारी १२",
-    startsAt: Date.parse("2026-12-03T05:30:00.000Z"),
-    endsAt: Date.parse("2026-12-03T06:30:00.000Z"),
+    startsAt: Date.parse("2026-12-08T05:30:00.000Z"),
+    endsAt: Date.parse("2026-12-08T06:30:00.000Z"),
+    announcementUrl: "https://timesofindia.indiatimes.com/city/pune/pune-book-fest-from-dec-12-to-20-at-fc-grounds/articleshow/136254510.cms",
   },
 } as const;
 

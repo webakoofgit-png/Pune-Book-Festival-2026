@@ -11,11 +11,36 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AuthorsRouteImport } from './routes/authors'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as ExhibitorsRouteImport } from './routes/exhibitors'
+import { Route as GalleryRouteImport } from './routes/gallery'
+import { Route as LitfestRouteImport } from './routes/litfest'
+import { Route as ParticipateRouteImport } from './routes/participate'
+import { Route as PbfFactsDothtmlRouteImport } from './routes/pbf-facts[.]html'
 import { Route as ScheduleRouteImport } from './routes/schedule'
 import { Route as Shantata2026RouteImport } from './routes/shantata-2026'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as VisitRouteImport } from './routes/visit'
+import { Route as WorldRecordRouteImport } from './routes/world-record'
+import { Route as WorldRecordDothtmlRouteImport } from './routes/world-record[.]html'
+import { Route as WorldRecordsRouteImport } from './routes/world-records'
+import { Route as AboutTopicRouteImport } from './routes/about_.$topic'
+import { Route as AchievementsIndexRouteImport } from './routes/achievements.index'
+import { Route as AchievementsCategoryRouteImport } from './routes/achievements.$category'
+import { Route as EditionsIndexRouteImport } from './routes/editions.index'
+import { Route as EditionsYearRouteImport } from './routes/editions.$year'
 import { Route as Festival2026RouteImport } from './routes/festival.2026'
+import { Route as InitiativesIndexRouteImport } from './routes/initiatives.index'
+import { Route as InitiativesInitiativeRouteImport } from './routes/initiatives.$initiative'
+import { Route as MediaSectionRouteImport } from './routes/media.$section'
+import { Route as NewsIndexRouteImport } from './routes/news.index'
+import { Route as NewsSlugRouteImport } from './routes/news.$slug'
 import { Route as RecapYearRouteImport } from './routes/recap.$year'
+import { Route as VisitSectionRouteImport } from './routes/visit_.$section'
+import { Route as AchievementsWorldRecordsIndexRouteImport } from './routes/achievements.world-records.index'
+import { Route as Festival2026ProgrammeRouteImport } from './routes/festival.2026_.$programme'
+import { Route as AchievementsWorldRecordsYearSlugRouteImport } from './routes/achievements.world-records.$year.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -25,6 +50,41 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthorsRoute = AuthorsRouteImport.update({
+  id: '/authors',
+  path: '/authors',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExhibitorsRoute = ExhibitorsRouteImport.update({
+  id: '/exhibitors',
+  path: '/exhibitors',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GalleryRoute = GalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LitfestRoute = LitfestRouteImport.update({
+  id: '/litfest',
+  path: '/litfest',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ParticipateRoute = ParticipateRouteImport.update({
+  id: '/participate',
+  path: '/participate',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PbfFactsDothtmlRoute = PbfFactsDothtmlRouteImport.update({
+  id: '/pbf-facts.html',
+  path: '/pbf-facts.html',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ScheduleRoute = ScheduleRouteImport.update({
@@ -37,9 +97,54 @@ const Shantata2026Route = Shantata2026RouteImport.update({
   path: '/shantata-2026',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VisitRoute = VisitRouteImport.update({
   id: '/visit',
   path: '/visit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorldRecordRoute = WorldRecordRouteImport.update({
+  id: '/world-record',
+  path: '/world-record',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorldRecordDothtmlRoute = WorldRecordDothtmlRouteImport.update({
+  id: '/world-record.html',
+  path: '/world-record.html',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorldRecordsRoute = WorldRecordsRouteImport.update({
+  id: '/world-records',
+  path: '/world-records',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutTopicRoute = AboutTopicRouteImport.update({
+  id: '/about_/$topic',
+  path: '/about/$topic',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AchievementsIndexRoute = AchievementsIndexRouteImport.update({
+  id: '/achievements/',
+  path: '/achievements/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AchievementsCategoryRoute = AchievementsCategoryRouteImport.update({
+  id: '/achievements/$category',
+  path: '/achievements/$category',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EditionsIndexRoute = EditionsIndexRouteImport.update({
+  id: '/editions/',
+  path: '/editions/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EditionsYearRoute = EditionsYearRouteImport.update({
+  id: '/editions/$year',
+  path: '/editions/$year',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Festival2026Route = Festival2026RouteImport.update({
@@ -47,78 +152,300 @@ const Festival2026Route = Festival2026RouteImport.update({
   path: '/festival/2026',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InitiativesIndexRoute = InitiativesIndexRouteImport.update({
+  id: '/initiatives/',
+  path: '/initiatives/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InitiativesInitiativeRoute = InitiativesInitiativeRouteImport.update({
+  id: '/initiatives/$initiative',
+  path: '/initiatives/$initiative',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MediaSectionRoute = MediaSectionRouteImport.update({
+  id: '/media/$section',
+  path: '/media/$section',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsIndexRoute = NewsIndexRouteImport.update({
+  id: '/news/',
+  path: '/news/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsSlugRoute = NewsSlugRouteImport.update({
+  id: '/news/$slug',
+  path: '/news/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RecapYearRoute = RecapYearRouteImport.update({
   id: '/recap/$year',
   path: '/recap/$year',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VisitSectionRoute = VisitSectionRouteImport.update({
+  id: '/visit_/$section',
+  path: '/visit/$section',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AchievementsWorldRecordsIndexRoute =
+  AchievementsWorldRecordsIndexRouteImport.update({
+    id: '/achievements/world-records/',
+    path: '/achievements/world-records/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Festival2026ProgrammeRoute = Festival2026ProgrammeRouteImport.update({
+  id: '/festival/2026_/$programme',
+  path: '/festival/2026/$programme',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AchievementsWorldRecordsYearSlugRoute =
+  AchievementsWorldRecordsYearSlugRouteImport.update({
+    id: '/achievements/world-records/$year/$slug',
+    path: '/achievements/world-records/$year/$slug',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/authors': typeof AuthorsRoute
+  '/contact': typeof ContactRoute
+  '/exhibitors': typeof ExhibitorsRoute
+  '/gallery': typeof GalleryRoute
+  '/litfest': typeof LitfestRoute
+  '/participate': typeof ParticipateRoute
+  '/pbf-facts.html': typeof PbfFactsDothtmlRoute
   '/schedule': typeof ScheduleRoute
   '/shantata-2026': typeof Shantata2026Route
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/visit': typeof VisitRoute
+  '/world-record': typeof WorldRecordRoute
+  '/world-record.html': typeof WorldRecordDothtmlRoute
+  '/world-records': typeof WorldRecordsRoute
+  '/about/$topic': typeof AboutTopicRoute
+  '/achievements/$category': typeof AchievementsCategoryRoute
+  '/editions/$year': typeof EditionsYearRoute
   '/festival/2026': typeof Festival2026Route
+  '/initiatives/$initiative': typeof InitiativesInitiativeRoute
+  '/media/$section': typeof MediaSectionRoute
+  '/news/$slug': typeof NewsSlugRoute
   '/recap/$year': typeof RecapYearRoute
+  '/visit/$section': typeof VisitSectionRoute
+  '/achievements/': typeof AchievementsIndexRoute
+  '/editions/': typeof EditionsIndexRoute
+  '/initiatives/': typeof InitiativesIndexRoute
+  '/news/': typeof NewsIndexRoute
+  '/festival/2026/$programme': typeof Festival2026ProgrammeRoute
+  '/achievements/world-records/': typeof AchievementsWorldRecordsIndexRoute
+  '/achievements/world-records/$year/$slug': typeof AchievementsWorldRecordsYearSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/authors': typeof AuthorsRoute
+  '/contact': typeof ContactRoute
+  '/exhibitors': typeof ExhibitorsRoute
+  '/gallery': typeof GalleryRoute
+  '/litfest': typeof LitfestRoute
+  '/participate': typeof ParticipateRoute
+  '/pbf-facts.html': typeof PbfFactsDothtmlRoute
   '/schedule': typeof ScheduleRoute
   '/shantata-2026': typeof Shantata2026Route
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/visit': typeof VisitRoute
+  '/world-record': typeof WorldRecordRoute
+  '/world-record.html': typeof WorldRecordDothtmlRoute
+  '/world-records': typeof WorldRecordsRoute
+  '/about/$topic': typeof AboutTopicRoute
+  '/achievements/$category': typeof AchievementsCategoryRoute
+  '/editions/$year': typeof EditionsYearRoute
   '/festival/2026': typeof Festival2026Route
+  '/initiatives/$initiative': typeof InitiativesInitiativeRoute
+  '/media/$section': typeof MediaSectionRoute
+  '/news/$slug': typeof NewsSlugRoute
   '/recap/$year': typeof RecapYearRoute
+  '/visit/$section': typeof VisitSectionRoute
+  '/achievements': typeof AchievementsIndexRoute
+  '/editions': typeof EditionsIndexRoute
+  '/initiatives': typeof InitiativesIndexRoute
+  '/news': typeof NewsIndexRoute
+  '/festival/2026/$programme': typeof Festival2026ProgrammeRoute
+  '/achievements/world-records': typeof AchievementsWorldRecordsIndexRoute
+  '/achievements/world-records/$year/$slug': typeof AchievementsWorldRecordsYearSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/authors': typeof AuthorsRoute
+  '/contact': typeof ContactRoute
+  '/exhibitors': typeof ExhibitorsRoute
+  '/gallery': typeof GalleryRoute
+  '/litfest': typeof LitfestRoute
+  '/participate': typeof ParticipateRoute
+  '/pbf-facts.html': typeof PbfFactsDothtmlRoute
   '/schedule': typeof ScheduleRoute
   '/shantata-2026': typeof Shantata2026Route
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/visit': typeof VisitRoute
+  '/world-record': typeof WorldRecordRoute
+  '/world-record.html': typeof WorldRecordDothtmlRoute
+  '/world-records': typeof WorldRecordsRoute
+  '/about_/$topic': typeof AboutTopicRoute
+  '/achievements/$category': typeof AchievementsCategoryRoute
+  '/editions/$year': typeof EditionsYearRoute
   '/festival/2026': typeof Festival2026Route
+  '/initiatives/$initiative': typeof InitiativesInitiativeRoute
+  '/media/$section': typeof MediaSectionRoute
+  '/news/$slug': typeof NewsSlugRoute
   '/recap/$year': typeof RecapYearRoute
+  '/visit_/$section': typeof VisitSectionRoute
+  '/achievements/': typeof AchievementsIndexRoute
+  '/editions/': typeof EditionsIndexRoute
+  '/initiatives/': typeof InitiativesIndexRoute
+  '/news/': typeof NewsIndexRoute
+  '/festival/2026_/$programme': typeof Festival2026ProgrammeRoute
+  '/achievements/world-records/': typeof AchievementsWorldRecordsIndexRoute
+  '/achievements/world-records/$year/$slug': typeof AchievementsWorldRecordsYearSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/about'
+    | '/authors'
+    | '/contact'
+    | '/exhibitors'
+    | '/gallery'
+    | '/litfest'
+    | '/participate'
+    | '/pbf-facts.html'
     | '/schedule'
     | '/shantata-2026'
+    | '/sitemap.xml'
     | '/visit'
+    | '/world-record'
+    | '/world-record.html'
+    | '/world-records'
+    | '/about/$topic'
+    | '/achievements/$category'
+    | '/editions/$year'
     | '/festival/2026'
+    | '/initiatives/$initiative'
+    | '/media/$section'
+    | '/news/$slug'
     | '/recap/$year'
+    | '/visit/$section'
+    | '/achievements/'
+    | '/editions/'
+    | '/initiatives/'
+    | '/news/'
+    | '/festival/2026/$programme'
+    | '/achievements/world-records/'
+    | '/achievements/world-records/$year/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
+    | '/authors'
+    | '/contact'
+    | '/exhibitors'
+    | '/gallery'
+    | '/litfest'
+    | '/participate'
+    | '/pbf-facts.html'
     | '/schedule'
     | '/shantata-2026'
+    | '/sitemap.xml'
     | '/visit'
+    | '/world-record'
+    | '/world-record.html'
+    | '/world-records'
+    | '/about/$topic'
+    | '/achievements/$category'
+    | '/editions/$year'
     | '/festival/2026'
+    | '/initiatives/$initiative'
+    | '/media/$section'
+    | '/news/$slug'
     | '/recap/$year'
+    | '/visit/$section'
+    | '/achievements'
+    | '/editions'
+    | '/initiatives'
+    | '/news'
+    | '/festival/2026/$programme'
+    | '/achievements/world-records'
+    | '/achievements/world-records/$year/$slug'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/authors'
+    | '/contact'
+    | '/exhibitors'
+    | '/gallery'
+    | '/litfest'
+    | '/participate'
+    | '/pbf-facts.html'
     | '/schedule'
     | '/shantata-2026'
+    | '/sitemap.xml'
     | '/visit'
+    | '/world-record'
+    | '/world-record.html'
+    | '/world-records'
+    | '/about_/$topic'
+    | '/achievements/$category'
+    | '/editions/$year'
     | '/festival/2026'
+    | '/initiatives/$initiative'
+    | '/media/$section'
+    | '/news/$slug'
     | '/recap/$year'
+    | '/visit_/$section'
+    | '/achievements/'
+    | '/editions/'
+    | '/initiatives/'
+    | '/news/'
+    | '/festival/2026_/$programme'
+    | '/achievements/world-records/'
+    | '/achievements/world-records/$year/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AuthorsRoute: typeof AuthorsRoute
+  ContactRoute: typeof ContactRoute
+  ExhibitorsRoute: typeof ExhibitorsRoute
+  GalleryRoute: typeof GalleryRoute
+  LitfestRoute: typeof LitfestRoute
+  ParticipateRoute: typeof ParticipateRoute
+  PbfFactsDothtmlRoute: typeof PbfFactsDothtmlRoute
   ScheduleRoute: typeof ScheduleRoute
   Shantata2026Route: typeof Shantata2026Route
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   VisitRoute: typeof VisitRoute
+  WorldRecordRoute: typeof WorldRecordRoute
+  WorldRecordDothtmlRoute: typeof WorldRecordDothtmlRoute
+  WorldRecordsRoute: typeof WorldRecordsRoute
+  AboutTopicRoute: typeof AboutTopicRoute
+  AchievementsCategoryRoute: typeof AchievementsCategoryRoute
+  EditionsYearRoute: typeof EditionsYearRoute
   Festival2026Route: typeof Festival2026Route
+  InitiativesInitiativeRoute: typeof InitiativesInitiativeRoute
+  MediaSectionRoute: typeof MediaSectionRoute
+  NewsSlugRoute: typeof NewsSlugRoute
   RecapYearRoute: typeof RecapYearRoute
+  VisitSectionRoute: typeof VisitSectionRoute
+  AchievementsIndexRoute: typeof AchievementsIndexRoute
+  EditionsIndexRoute: typeof EditionsIndexRoute
+  InitiativesIndexRoute: typeof InitiativesIndexRoute
+  NewsIndexRoute: typeof NewsIndexRoute
+  Festival2026ProgrammeRoute: typeof Festival2026ProgrammeRoute
+  AchievementsWorldRecordsIndexRoute: typeof AchievementsWorldRecordsIndexRoute
+  AchievementsWorldRecordsYearSlugRoute: typeof AchievementsWorldRecordsYearSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -137,6 +464,55 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/authors': {
+      id: '/authors'
+      path: '/authors'
+      fullPath: '/authors'
+      preLoaderRoute: typeof AuthorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/exhibitors': {
+      id: '/exhibitors'
+      path: '/exhibitors'
+      fullPath: '/exhibitors'
+      preLoaderRoute: typeof ExhibitorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gallery': {
+      id: '/gallery'
+      path: '/gallery'
+      fullPath: '/gallery'
+      preLoaderRoute: typeof GalleryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/litfest': {
+      id: '/litfest'
+      path: '/litfest'
+      fullPath: '/litfest'
+      preLoaderRoute: typeof LitfestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/participate': {
+      id: '/participate'
+      path: '/participate'
+      fullPath: '/participate'
+      preLoaderRoute: typeof ParticipateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pbf-facts.html': {
+      id: '/pbf-facts.html'
+      path: '/pbf-facts.html'
+      fullPath: '/pbf-facts.html'
+      preLoaderRoute: typeof PbfFactsDothtmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/schedule': {
       id: '/schedule'
       path: '/schedule'
@@ -151,11 +527,74 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Shantata2026RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/visit': {
       id: '/visit'
       path: '/visit'
       fullPath: '/visit'
       preLoaderRoute: typeof VisitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/world-record': {
+      id: '/world-record'
+      path: '/world-record'
+      fullPath: '/world-record'
+      preLoaderRoute: typeof WorldRecordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/world-record.html': {
+      id: '/world-record.html'
+      path: '/world-record.html'
+      fullPath: '/world-record.html'
+      preLoaderRoute: typeof WorldRecordDothtmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/world-records': {
+      id: '/world-records'
+      path: '/world-records'
+      fullPath: '/world-records'
+      preLoaderRoute: typeof WorldRecordsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about_/$topic': {
+      id: '/about_/$topic'
+      path: '/about/$topic'
+      fullPath: '/about/$topic'
+      preLoaderRoute: typeof AboutTopicRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/achievements/': {
+      id: '/achievements/'
+      path: '/achievements'
+      fullPath: '/achievements/'
+      preLoaderRoute: typeof AchievementsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/achievements/$category': {
+      id: '/achievements/$category'
+      path: '/achievements/$category'
+      fullPath: '/achievements/$category'
+      preLoaderRoute: typeof AchievementsCategoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/editions/': {
+      id: '/editions/'
+      path: '/editions'
+      fullPath: '/editions/'
+      preLoaderRoute: typeof EditionsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/editions/$year': {
+      id: '/editions/$year'
+      path: '/editions/$year'
+      fullPath: '/editions/$year'
+      preLoaderRoute: typeof EditionsYearRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/festival/2026': {
@@ -165,11 +604,74 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Festival2026RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/initiatives/': {
+      id: '/initiatives/'
+      path: '/initiatives'
+      fullPath: '/initiatives/'
+      preLoaderRoute: typeof InitiativesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/initiatives/$initiative': {
+      id: '/initiatives/$initiative'
+      path: '/initiatives/$initiative'
+      fullPath: '/initiatives/$initiative'
+      preLoaderRoute: typeof InitiativesInitiativeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/media/$section': {
+      id: '/media/$section'
+      path: '/media/$section'
+      fullPath: '/media/$section'
+      preLoaderRoute: typeof MediaSectionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/news/': {
+      id: '/news/'
+      path: '/news'
+      fullPath: '/news/'
+      preLoaderRoute: typeof NewsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/news/$slug': {
+      id: '/news/$slug'
+      path: '/news/$slug'
+      fullPath: '/news/$slug'
+      preLoaderRoute: typeof NewsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/recap/$year': {
       id: '/recap/$year'
       path: '/recap/$year'
       fullPath: '/recap/$year'
       preLoaderRoute: typeof RecapYearRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/visit_/$section': {
+      id: '/visit_/$section'
+      path: '/visit/$section'
+      fullPath: '/visit/$section'
+      preLoaderRoute: typeof VisitSectionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/achievements/world-records/': {
+      id: '/achievements/world-records/'
+      path: '/achievements/world-records'
+      fullPath: '/achievements/world-records/'
+      preLoaderRoute: typeof AchievementsWorldRecordsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/festival/2026_/$programme': {
+      id: '/festival/2026_/$programme'
+      path: '/festival/2026/$programme'
+      fullPath: '/festival/2026/$programme'
+      preLoaderRoute: typeof Festival2026ProgrammeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/achievements/world-records/$year/$slug': {
+      id: '/achievements/world-records/$year/$slug'
+      path: '/achievements/world-records/$year/$slug'
+      fullPath: '/achievements/world-records/$year/$slug'
+      preLoaderRoute: typeof AchievementsWorldRecordsYearSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -178,11 +680,36 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AuthorsRoute: AuthorsRoute,
+  ContactRoute: ContactRoute,
+  ExhibitorsRoute: ExhibitorsRoute,
+  GalleryRoute: GalleryRoute,
+  LitfestRoute: LitfestRoute,
+  ParticipateRoute: ParticipateRoute,
+  PbfFactsDothtmlRoute: PbfFactsDothtmlRoute,
   ScheduleRoute: ScheduleRoute,
   Shantata2026Route: Shantata2026Route,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   VisitRoute: VisitRoute,
+  WorldRecordRoute: WorldRecordRoute,
+  WorldRecordDothtmlRoute: WorldRecordDothtmlRoute,
+  WorldRecordsRoute: WorldRecordsRoute,
+  AboutTopicRoute: AboutTopicRoute,
+  AchievementsCategoryRoute: AchievementsCategoryRoute,
+  EditionsYearRoute: EditionsYearRoute,
   Festival2026Route: Festival2026Route,
+  InitiativesInitiativeRoute: InitiativesInitiativeRoute,
+  MediaSectionRoute: MediaSectionRoute,
+  NewsSlugRoute: NewsSlugRoute,
   RecapYearRoute: RecapYearRoute,
+  VisitSectionRoute: VisitSectionRoute,
+  AchievementsIndexRoute: AchievementsIndexRoute,
+  EditionsIndexRoute: EditionsIndexRoute,
+  InitiativesIndexRoute: InitiativesIndexRoute,
+  NewsIndexRoute: NewsIndexRoute,
+  Festival2026ProgrammeRoute: Festival2026ProgrammeRoute,
+  AchievementsWorldRecordsIndexRoute: AchievementsWorldRecordsIndexRoute,
+  AchievementsWorldRecordsYearSlugRoute: AchievementsWorldRecordsYearSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

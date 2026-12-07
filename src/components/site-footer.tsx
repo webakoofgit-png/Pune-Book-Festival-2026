@@ -17,9 +17,14 @@ export function SiteFooter() {
         <nav aria-label="Footer navigation" className="site-footer__nav">
           <Link to="/festival/2026">Festival</Link>
           <Link to="/about">About</Link>
+          <Link to="/world-record">World Record</Link>
+          <Link to="/achievements">Achievements</Link>
+          <Link to="/initiatives">Initiatives</Link>
+          <Link to="/news">Media Centre</Link>
           <Link to="/schedule">Schedule</Link>
           <Link to="/shantata-2026">Shantata</Link>
           <Link to="/visit">Visit</Link>
+          <Link to="/contact">Contact</Link>
           <a
             className="site-footer__social"
             href={festival2026.instagramUrl}
