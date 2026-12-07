@@ -2095,17 +2095,7 @@
     scroll-margin-top: calc(var(--site-header-height) + 12px);
   }
 
-  @media (max-width: 840px) {
-    .living-archive__collection-heading {
-      position: sticky;
-      z-index: 1;
-      top: var(--site-header-height);
-      padding-top: 8px;
-      background: var(--muted);
-    }
-  }
-
-  @media (max-width: 840px) and (prefers-reduced-motion: no-preference) {
+  @media (prefers-reduced-motion: no-preference) {
     .living-archive__years {
       isolation: isolate;
       gap: 0;
@@ -2123,6 +2113,14 @@
       background: var(--muted);
     }
 
+    .living-archive__collection-heading {
+      position: sticky;
+      z-index: 1;
+      top: var(--site-header-height);
+      padding-top: 8px;
+      background: var(--muted);
+    }
+
     .living-archive__years:has(:focus-visible) :is(.living-archive__collection, .living-archive__collection-heading) {
       position: relative;
       top: auto;
@@ -2132,6 +2130,7 @@
   .living-archive__collection-heading {
     margin-bottom: 16px;
     padding-bottom: 12px;
+    padding-inline: clamp(12px, 2vw, 24px);
   }
 
   .living-archive__collection-heading h3 {
