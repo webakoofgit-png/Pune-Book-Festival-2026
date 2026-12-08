@@ -1,12 +1,12 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, BookOpen, Clock, Instagram } from "lucide-react";
 
+import shantataLogo from "@/assets/logos/shantata logo .png";
 import chooseBook from "@/assets/shantata/choose-book.webp";
 import photoUploadQr from "@/assets/shantata/photo-upload-qr.png";
 import readingBoy from "@/assets/shantata/reading-boy.webp";
 import readingBooks from "@/assets/shantata/reading-books.webp";
 import sharingPhotos from "@/assets/shantata/sharing-photos.webp";
-import shushingBoy from "@/assets/shantata/shushing-boy.webp";
 import { Button } from "@/components/ui/button";
 import { useShantataPhase } from "@/hooks/use-shantata-phase";
 import { festival2026 } from "@/lib/festival";
@@ -61,10 +61,14 @@ function Shantata2026() {
           </div>
           <div className="reading-hour-art" aria-hidden="true">
             <div className="reading-hour-art__ring" />
-            <div className="reading-hour-art__book">
-              <img src={shushingBoy} alt="" width={420} height={550} decoding="async" />
-              <span>एक तास<br />एक पुस्तक</span>
-            </div>
+            <img
+              className="reading-hour-art__logo"
+              src={shantataLogo}
+              alt=""
+              width={1080}
+              height={1080}
+              decoding="async"
+            />
             <span className="reading-hour-art__note">
               <Clock /> {shantata.hours}
             </span>

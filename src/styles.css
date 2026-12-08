@@ -1010,18 +1010,20 @@
     gap: 38px;
   }
 
-  .shantata-band__inner > div:nth-child(2) {
+  .shantata-band__copy {
     flex: 1;
+    min-width: 0;
   }
 
   .shantata-band__inner {
     column-gap: clamp(14px, 2.5vw, 38px);
   }
 
-  .shantata-band__illustration {
+  .shantata-band__logo {
     flex: none;
-    width: 120px;
+    width: clamp(104px, 12vw, 156px);
     height: auto;
+    border-radius: 50%;
   }
 
   .shantata-band h2,
@@ -1041,7 +1043,7 @@
     font-size: 34px;
   }
 
-  .shantata-band__inner > div:nth-child(2) > p:last-child {
+  .shantata-band__copy > p:last-child {
     margin: 12px 0 0;
     color: color-mix(in oklab, var(--festival-paper) 88%, transparent);
     font-size: clamp(13px, 1.7vw, 15px);
@@ -2880,32 +2882,12 @@
     box-shadow: 0 0 0 28px color-mix(in oklab, var(--festival-paper) 4%, transparent), 0 0 0 56px color-mix(in oklab, var(--festival-paper) 3%, transparent);
   }
 
-  .reading-hour-art__book {
+  .reading-hour-art__logo {
     position: relative;
-    display: grid;
-    place-items: center;
-    align-content: center;
-    gap: 9px;
-    width: 205px;
-    aspect-ratio: 1;
-    color: var(--festival-ink);
-    background: var(--festival-saffron);
-    border-radius: 50%;
-    text-align: center;
-    transform: rotate(-8deg);
-  }
-
-  .reading-hour-art__book img {
     display: block;
-    width: 94px;
+    width: 240px;
     height: auto;
-  }
-
-  .reading-hour-art__book span {
-    font-family: var(--font-devanagari);
-    font-size: 19px;
-    font-weight: 600;
-    line-height: 1.3;
+    border-radius: 50%;
   }
 
   .reading-hour-art__note {
@@ -3320,9 +3302,16 @@
     .shantata-band__inner,
     .visit-band__inner,
     .shantata-next__inner { align-items: flex-start; flex-direction: column; justify-content: center; min-height: 0; padding-block: 54px; gap: 24px; }
-    .shantata-band__illustration { width: 76px; }
+    .shantata-band__inner {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      column-gap: 14px;
+    }
+    .shantata-band__logo { width: clamp(76px, 22vw, 118px); }
+    .shantata-band__inner .button-paper { grid-column: 1 / -1; justify-self: start; }
     .shantata-band h2 { font-size: 27px; }
-    .shantata-band__inner > div:nth-child(2) > p:last-child { font-size: clamp(12px, 3.4vw, 13px); }
+    .shantata-band__copy > p:last-child { font-size: clamp(12px, 3.4vw, 13px); }
     .programme-preview { grid-template-columns: 1fr; gap: 26px; }
     .participate-steps { grid-template-columns: 1fr; gap: 16px; }
     .programme-preview { width: min(100% - 36px, 1240px); padding-block: 62px; }
@@ -3387,12 +3376,7 @@
       width: clamp(185px, 55vw, 226px);
       box-shadow: 0 0 0 11px #fff4e40a, 0 0 0 22px #fff4e408;
     }
-    .reading-hour-art__book {
-      width: clamp(142px, 42vw, 168px);
-      gap: 6px;
-    }
-    .reading-hour-art__book img { width: clamp(62px, 19vw, 78px); }
-    .reading-hour-art__book span { font-size: 16px; line-height: 1.2; }
+    .reading-hour-art__logo { width: clamp(154px, 46vw, 186px); }
     .reading-hour-art__seal { top: 10px; left: 7px; width: 67px; font-size: 9px; }
     .reading-hour-art__seal svg { width: 16px; height: 16px; }
     .reading-hour-art__note {

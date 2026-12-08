@@ -2,8 +2,8 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, CalendarDays, Camera, Clock, MapPin } from "lucide-react";
 
 import festivalGrounds from "@/assets/gallery/photo-3.webp";
+import shantataLogo from "@/assets/logos/shantata logo .png";
 import childrenReading from "@/assets/programme/children-reading.webp";
-import shushingBoy from "@/assets/shantata/shushing-boy.webp";
 import { FestivalBook } from "@/components/festival-book";
 import { AchievementTiles, ArchiveImpact, EditionLinks } from "@/components/festival-archive";
 import { Button } from "@/components/ui/button";
@@ -112,15 +112,15 @@ function Index() {
       <section className="shantata-band">
         <div className="shantata-band__inner">
           <img
-            className="shantata-band__illustration"
-            src={shushingBoy}
+            className="shantata-band__logo"
+            src={shantataLogo}
             alt=""
-            width={420}
-            height={550}
+            width={1080}
+            height={1080}
             loading="lazy"
             decoding="async"
           />
-          <div>
+          <div className="shantata-band__copy">
             <p className="eyebrow eyebrow--light">A citywide reading hour</p>
             <h2 lang="mr">{festival2026.shantata.name}</h2>
             <p>
