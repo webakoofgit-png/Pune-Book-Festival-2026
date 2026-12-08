@@ -24,6 +24,9 @@ function formatTime(time: string) {
 }
 
 export const Route = createFileRoute("/schedule")({
+  validateSearch: ({ day }: Record<string, unknown>) => ({
+    day: festivalSchedule.find((entry) => entry.day === day)?.day ?? festivalSchedule[0].day,
+  }),
   head: ({ match }) => ({
     meta: [
       ...festivalPreviewMeta(match.pathname),
@@ -47,6 +50,10 @@ export const Route = createFileRoute("/schedule")({
 
 function Schedule() {
   const { dates, hours, venue, shantata } = festival2026;
+  const { day: selectedDay } = Route.useSearch();
+  const programme = festivalSchedule.find(({ day }) => day === selectedDay) ?? festivalSchedule[0];
+  const { day, events } = programme;
+  const date = `${festival2026.startsOn.slice(0, 8)}${day}`;
   const festivalDetails = [
     { label: "Festival dates", value: dates, Icon: CalendarDays },
     { label: "Book exhibition hours", value: hours, Icon: Clock },
@@ -79,76 +86,76 @@ function Schedule() {
       <section className="programme-schedule section-wrap" aria-labelledby="festival-programme">
         <h2 id="festival-programme">Day-by-day programme</h2>
         <p>All times are in IST. Evening performances have their own timings.</p>
-        <nav className="programme-schedule__dates" aria-label="Jump to a programme date">
-          {festivalSchedule.map(({ day }) => (
-            <a href={`#schedule-dec-${day}`} key={day}>
-              {day} Dec
-            </a>
+        <nav className="programme-schedule__dates" aria-label="Choose a programme date">
+          {festivalSchedule.map(({ day: option }) => (
+            <Link
+              key={option}
+              to="/schedule"
+              search={{ day: option }}
+              resetScroll={false}
+              activeOptions={{ exact: true }}
+              aria-current={option === selectedDay ? "date" : undefined}
+              data-selected={option === selectedDay}
+            >
+              {option} Dec
+            </Link>
           ))}
         </nav>
 
-        {festivalSchedule.map(({ day, events }) => {
-          const date = `${festival2026.startsOn.slice(0, 8)}${day}`;
+        <div aria-live="polite">
+          <section className="programme-schedule__day" aria-labelledby={`schedule-dec-${day}`}>
+            <h3 className="programme-schedule__date" id={`schedule-dec-${day}`}>
+              <time dateTime={date}>
+                <span>{dayLabel.format(new Date(`${date}T00:00:00Z`))}</span>
+                {day} {festival2026.dateMonth}
+              </time>
+            </h3>
+            <ul className="programme-schedule__events">
+              {events.map((event) => {
+                const [start, end] = event.time;
+                const isLitFest = event.track === "lit-fest";
 
-          return (
-            <section
-              className="programme-schedule__day"
-              key={day}
-              aria-labelledby={`schedule-dec-${day}`}
-            >
-              <h3 className="programme-schedule__date" id={`schedule-dec-${day}`}>
-                <time dateTime={date}>
-                  <span>{dayLabel.format(new Date(`${date}T00:00:00Z`))}</span>
-                  {day} {festival2026.dateMonth}
-                </time>
-              </h3>
-              <ul className="programme-schedule__events">
-                {events.map((event) => {
-                  const [start, end] = event.time;
-                  const isLitFest = event.track === "lit-fest";
-
-                  return (
-                    <li
-                      className="programme-schedule__event"
-                      key={event.title}
-                      data-track={event.track}
-                    >
-                      <p className="programme-schedule__time">
-                        <time dateTime={start}>{formatTime(start)}</time>
-                        {" – "}
-                        <time dateTime={end}>{formatTime(end)}</time>
-                      </p>
-                      <div>
-                        <div className="programme-schedule__event-heading">
-                          <h4 lang={isLitFest ? (event.titleLang ?? "mr") : "en"}>{event.title}</h4>
-                          <div className="programme-schedule__labels">
-                            <span className="programme-schedule__track">
-                              {isLitFest ? "Pune Lit Fest" : "Cultural Festival"}
-                            </span>
-                            {isLitFest && <span>{event.language}</span>}
-                            {isLitFest && event.venue && <span>{event.venue}</span>}
-                          </div>
+                return (
+                  <li
+                    className="programme-schedule__event"
+                    key={event.title}
+                    data-track={event.track}
+                  >
+                    <p className="programme-schedule__time">
+                      <time dateTime={start}>{formatTime(start)}</time>
+                      {" – "}
+                      <time dateTime={end}>{formatTime(end)}</time>
+                    </p>
+                    <div>
+                      <div className="programme-schedule__event-heading">
+                        <h4 lang={isLitFest ? (event.titleLang ?? "mr") : "en"}>{event.title}</h4>
+                        <div className="programme-schedule__labels">
+                          <span className="programme-schedule__track">
+                            {isLitFest ? "Pune Lit Fest" : "Cultural Festival"}
+                          </span>
+                          {isLitFest && <span>{event.language}</span>}
+                          {isLitFest && event.venue && <span>{event.venue}</span>}
                         </div>
-                        {isLitFest && (
-                          <dl className="programme-schedule__people">
-                            <div>
-                              <dt>Speakers</dt>
-                              <dd lang="mr">{event.speakers}</dd>
-                            </div>
-                            <div>
-                              <dt>Moderator</dt>
-                              <dd lang="mr">{event.moderator}</dd>
-                            </div>
-                          </dl>
-                        )}
                       </div>
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
-          );
-        })}
+                      {isLitFest && (
+                        <dl className="programme-schedule__people">
+                          <div>
+                            <dt>Speakers</dt>
+                            <dd lang="mr">{event.speakers}</dd>
+                          </div>
+                          <div>
+                            <dt>Moderator</dt>
+                            <dd lang="mr">{event.moderator}</dd>
+                          </div>
+                        </dl>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        </div>
       </section>
       <section className="programme-update" aria-labelledby="schedule-shantata">
         <div className="programme-update__inner section-wrap">
