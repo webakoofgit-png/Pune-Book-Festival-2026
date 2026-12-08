@@ -145,11 +145,11 @@ function Index() {
             Every page <em>has a place.</em>
           </h2>
           <p className="programme-preview__summary">
-            The schedule will be published once the organisers confirm the sessions.
+            Browse Pune Lit Fest sessions and Cultural Festival performances by date.
           </p>
           <Button asChild size="lg" className="rounded-full px-5">
             <Link to="/schedule">
-              Programme updates <ArrowRight aria-hidden="true" />
+              View schedule <ArrowRight aria-hidden="true" />
             </Link>
           </Button>
         </div>

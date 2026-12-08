@@ -79,14 +79,13 @@ function Festival2026() {
         <div className="section-wrap programme-update__inner">
           <span className="programme-update__icon" aria-hidden="true"><CalendarDays /></span>
           <div>
-            <p className="eyebrow eyebrow--light">Schedule announcement pending</p>
-            <h2 id="programme-update-title">Programme updates</h2>
+            <h2 id="programme-update-title">Festival programme</h2>
             <p>
-              Once confirmed, session times, speakers and stages will be listed in the schedule.
+              Browse Pune Lit Fest sessions and Cultural Festival performances by date.
             </p>
           </div>
           <Button asChild className="button-paper">
-            <Link to="/schedule">View schedule updates <ArrowRight aria-hidden="true" /></Link>
+            <Link to="/schedule">View schedule <ArrowRight aria-hidden="true" /></Link>
           </Button>
         </div>
       </section>

@@ -960,7 +960,6 @@
   .programme-preview h2,
   .campaign-callout h2,
   .visit-details h2,
-  .schedule-empty h2,
   .shantata-intro h2,
   .campaign-faq h2 {
     margin: 0;
@@ -1520,15 +1519,144 @@
     color: var(--festival-wine);
   }
 
-  .schedule-empty {
-    display: grid;
-    grid-template-columns: 150px minmax(0, 1fr) 180px;
-    align-items: start;
-    gap: 28px;
+  .programme-schedule.section-wrap {
+    max-width: 1040px;
+    padding-block: clamp(36px, 6vw, 72px);
   }
 
-  .schedule-empty__body {
-    max-width: 800px;
+  .programme-schedule > h2 {
+    color: var(--festival-wine);
+    font: 400 clamp(32px, 5vw, 48px) / 1.1 var(--font-display);
+  }
+
+  .programme-schedule > p {
+    margin-top: 8px;
+    color: var(--muted-foreground);
+  }
+
+  .programme-schedule__dates,
+  .programme-schedule__event-heading,
+  .programme-schedule__labels {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .programme-schedule__dates {
+    margin-block: 16px 22px;
+  }
+
+  .programme-schedule__dates a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 14px;
+    border: 1px solid var(--festival-rule);
+    border-radius: 6px;
+    color: var(--festival-wine);
+    font-weight: 700;
+  }
+
+  .programme-schedule__dates a:is(:hover, :focus-visible) {
+    background: var(--muted);
+  }
+
+  .programme-schedule__day {
+    display: grid;
+    grid-template-columns: clamp(132px, 14vw, 174px) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(10px, 2vw, 22px);
+    padding-block: 14px;
+    border-top: 1px solid var(--festival-rule);
+  }
+
+  .programme-schedule__date {
+    scroll-margin-top: calc(var(--site-header-height) + 16px);
+    color: var(--festival-wine);
+    font: 400 clamp(23px, 2.5vw, 28px) / 1.16 var(--font-display);
+  }
+
+  .programme-schedule__date span {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--muted-foreground);
+    font: 700 13px / 1.4 "DM Sans", sans-serif;
+  }
+
+  .programme-schedule__events {
+    display: grid;
+    gap: 8px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .programme-schedule__event {
+    --programme-track-colour: var(--festival-teal);
+    display: grid;
+    grid-template-columns: 154px minmax(0, 1fr);
+    align-items: baseline;
+    gap: 4px 14px;
+    padding: 10px 14px;
+    border-inline-start: 3px solid var(--programme-track-colour);
+    border-radius: 8px;
+    background: color-mix(in oklab, var(--programme-track-colour) 9%, var(--festival-paper));
+  }
+
+  .programme-schedule__event[data-track="cultural"] {
+    --programme-track-colour: var(--festival-wine);
+  }
+
+  .programme-schedule__time {
+    font-size: 13px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .programme-schedule__event-heading { gap: 4px 10px; }
+  .programme-schedule__labels { font-size: 12px; }
+
+  .programme-schedule__track {
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--programme-track-colour);
+    color: var(--festival-paper);
+    font-weight: 700;
+  }
+
+  .programme-schedule__event h4 {
+    font-size: clamp(17px, 2vw, 20px);
+    font-weight: 700;
+  }
+
+  .programme-schedule__event :lang(mr),
+  .programme-schedule__event :lang(hi) {
+    font-family: var(--font-devanagari);
+  }
+
+  .programme-schedule__people {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    margin-top: 4px;
+    font-size: 14px;
+  }
+
+  .programme-schedule__people > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 5px;
+  }
+
+  .programme-schedule__people dt {
+    color: var(--muted-foreground);
+    font-size: 12px;
+  }
+
+  @media (max-width: 760px) {
+    .programme-schedule__day,
+    .programme-schedule__event { grid-template-columns: minmax(0, 1fr); }
   }
 
   .edition-overview.section-wrap {
@@ -1640,7 +1768,6 @@
     color: var(--muted-foreground);
   }
 
-  .schedule-empty__body > p:not(.eyebrow),
   .shantata-intro__body > p:not(.eyebrow) {
     max-width: 680px;
     color: var(--muted-foreground);
@@ -2855,10 +2982,6 @@
     color: var(--festival-teal);
   }
 
-  .schedule-empty__body > p:last-child {
-    margin-top: 18px;
-  }
-
   .shantata-hero {
     color: var(--festival-paper);
     background: var(--festival-wine-dark);
@@ -3274,7 +3397,6 @@
   @media (max-width: 960px) {
     .site-nav { gap: 14px; }
     .site-nav__link { font-size: 14px; }
-    .schedule-empty { grid-template-columns: 110px minmax(0, 1fr) 130px; }
   }
 
   @media (max-width: 840px) {
@@ -3347,7 +3469,6 @@
       border-top: 1px solid var(--festival-rule);
     }
     .section-wrap { padding-block: 64px; }
-    .schedule-empty { grid-template-columns: 1fr; gap: 25px; }
     .about-feature.section-wrap,
     .about-values__list { grid-template-columns: minmax(0, 1fr); }
     .visit-facts { grid-template-columns: minmax(0, 1fr); }
@@ -3357,7 +3478,6 @@
     .programme-preview h2,
     .campaign-callout h2,
     .visit-details h2,
-    .schedule-empty h2,
     .shantata-intro h2,
     .campaign-faq h2 { font-size: 38px; }
     .shantata-band__inner,

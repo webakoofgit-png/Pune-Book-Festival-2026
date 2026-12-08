@@ -2,8 +2,26 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, BookOpen, CalendarDays, Clock, MapPin } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { festivalPreviewMeta } from "@/lib/festival-preview";
 import { festival2026 } from "@/lib/festival";
+import { festivalPreviewMeta } from "@/lib/festival-preview";
+import { festivalSchedule } from "@/lib/festival-schedule";
+
+const programmeDescription =
+  "Browse the Pune Lit Fest sessions and Cultural Festival performances by date.";
+const dayLabel = new Intl.DateTimeFormat("en-IN", {
+  weekday: "long",
+  timeZone: "UTC",
+});
+const sessionTime = new Intl.DateTimeFormat("en-US", {
+  hour: "numeric",
+  minute: "2-digit",
+  hour12: true,
+  timeZone: "UTC",
+});
+
+function formatTime(time: string) {
+  return sessionTime.format(new Date(`${festival2026.startsOn}T${time}:00Z`));
+}
 
 export const Route = createFileRoute("/schedule")({
   head: ({ match }) => ({
@@ -12,12 +30,12 @@ export const Route = createFileRoute("/schedule")({
       { title: "Schedule | Pune Book Festival 2026" },
       {
         name: "description",
-        content: "Official programme and session updates for Pune Book Festival 2026.",
+        content: programmeDescription,
       },
       { property: "og:title", content: "Schedule | Pune Book Festival 2026" },
       {
         property: "og:description",
-        content: "The 2026 programme will be published after organiser approval.",
+        content: programmeDescription,
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -31,7 +49,7 @@ function Schedule() {
   const { dates, hours, venue, shantata } = festival2026;
   const festivalDetails = [
     { label: "Festival dates", value: dates, Icon: CalendarDays },
-    { label: "Daily opening hours", value: hours, Icon: Clock },
+    { label: "Book exhibition hours", value: hours, Icon: Clock },
     { label: "Venue", value: venue, Icon: MapPin },
   ];
 
@@ -42,9 +60,7 @@ function Schedule() {
           <h1>
             Festival <em>schedule</em>
           </h1>
-          <p className="subpage-hero__lead">
-            Programme and session updates for {festival2026.name}.
-          </p>
+          <p className="subpage-hero__lead">{programmeDescription}</p>
         </div>
       </section>
       <section className="festival-facts" aria-label="Festival dates, hours and venue">
@@ -60,17 +76,79 @@ function Schedule() {
           ))}
         </ul>
       </section>
-      <section className="schedule-empty section-wrap" aria-labelledby="festival-programme">
-        <div className="section-index">
-          01 <span>PROGRAMME</span>
-        </div>
-        <div className="schedule-empty__body">
-          <h2 id="festival-programme">Day-by-day programme to follow</h2>
-          <p>
-            Confirmed session titles, times, stages and speakers will appear here after organiser
-            approval.
-          </p>
-        </div>
+      <section className="programme-schedule section-wrap" aria-labelledby="festival-programme">
+        <h2 id="festival-programme">Day-by-day programme</h2>
+        <p>All times are in IST. Evening performances have their own timings.</p>
+        <nav className="programme-schedule__dates" aria-label="Jump to a programme date">
+          {festivalSchedule.map(({ day }) => (
+            <a href={`#schedule-dec-${day}`} key={day}>
+              {day} Dec
+            </a>
+          ))}
+        </nav>
+
+        {festivalSchedule.map(({ day, events }) => {
+          const date = `${festival2026.startsOn.slice(0, 8)}${day}`;
+
+          return (
+            <section
+              className="programme-schedule__day"
+              key={day}
+              aria-labelledby={`schedule-dec-${day}`}
+            >
+              <h3 className="programme-schedule__date" id={`schedule-dec-${day}`}>
+                <time dateTime={date}>
+                  <span>{dayLabel.format(new Date(`${date}T00:00:00Z`))}</span>
+                  {day} {festival2026.dateMonth}
+                </time>
+              </h3>
+              <ul className="programme-schedule__events">
+                {events.map((event) => {
+                  const [start, end] = event.time;
+                  const isLitFest = event.track === "lit-fest";
+
+                  return (
+                    <li
+                      className="programme-schedule__event"
+                      key={event.title}
+                      data-track={event.track}
+                    >
+                      <p className="programme-schedule__time">
+                        <time dateTime={start}>{formatTime(start)}</time>
+                        {" – "}
+                        <time dateTime={end}>{formatTime(end)}</time>
+                      </p>
+                      <div>
+                        <div className="programme-schedule__event-heading">
+                          <h4 lang={isLitFest ? (event.titleLang ?? "mr") : "en"}>{event.title}</h4>
+                          <div className="programme-schedule__labels">
+                            <span className="programme-schedule__track">
+                              {isLitFest ? "Pune Lit Fest" : "Cultural Festival"}
+                            </span>
+                            {isLitFest && <span>{event.language}</span>}
+                            {isLitFest && event.venue && <span>{event.venue}</span>}
+                          </div>
+                        </div>
+                        {isLitFest && (
+                          <dl className="programme-schedule__people">
+                            <div>
+                              <dt>Speakers</dt>
+                              <dd lang="mr">{event.speakers}</dd>
+                            </div>
+                            <div>
+                              <dt>Moderator</dt>
+                              <dd lang="mr">{event.moderator}</dd>
+                            </div>
+                          </dl>
+                        )}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          );
+        })}
       </section>
       <section className="programme-update" aria-labelledby="schedule-shantata">
         <div className="programme-update__inner section-wrap">
