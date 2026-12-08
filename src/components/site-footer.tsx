@@ -1,7 +1,13 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, CalendarDays, Instagram, MapPin } from "lucide-react";
+import { CalendarDays, Facebook, Instagram, MapPin, Youtube } from "lucide-react";
 
 import { festival2026 } from "@/lib/festival";
+
+const socialLinks = [
+  { name: "Instagram", href: festival2026.instagramUrl, Icon: Instagram },
+  { name: "Facebook", href: festival2026.facebookUrl, Icon: Facebook },
+  { name: "YouTube", href: festival2026.youtubeUrl, Icon: Youtube },
+];
 
 const footerGroups = [
   {
@@ -48,15 +54,21 @@ export function SiteFooter() {
               <MapPin aria-hidden="true" /> {festival2026.venue}
             </li>
           </ul>
-          <a
-            className="site-footer__social"
-            href={festival2026.instagramUrl}
-            aria-label="Pune Book Festival on Instagram"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Instagram aria-hidden="true" /> Instagram <ArrowUpRight aria-hidden="true" />
-          </a>
+          <div className="site-footer__social-links">
+            {socialLinks.map(({ name, href, Icon }) => (
+              <a
+                key={name}
+                className="site-footer__social"
+                href={href}
+                aria-label={`Pune Book Festival on ${name}`}
+                title={name}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icon aria-hidden="true" />
+              </a>
+            ))}
+          </div>
         </div>
         <nav aria-label="Footer navigation" className="site-footer__nav">
           {footerGroups.map(({ title, links }) => (

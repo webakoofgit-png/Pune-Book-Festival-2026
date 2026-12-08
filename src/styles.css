@@ -1194,15 +1194,20 @@
     text-underline-offset: 4px;
   }
 
+  .site-footer__social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
   .site-footer__social {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    min-height: 36px;
-    padding: 5px 12px;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
     border: 1px solid color-mix(in oklab, var(--festival-paper) 38%, transparent);
     border-radius: 6px;
-    font-size: 13px;
   }
 
   .site-footer__social svg {
@@ -1213,12 +1218,13 @@
   .site-footer__note {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
+    justify-content: center;
     gap: 6px 18px;
     grid-column: 1 / -1;
     padding-top: 16px;
     border-top: 1px solid color-mix(in oklab, var(--festival-paper) 24%, transparent);
     font-size: clamp(13px, 1vw, 14px);
+    text-align: center;
   }
 
   .site-footer__note a {
