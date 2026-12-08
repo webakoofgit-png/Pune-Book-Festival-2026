@@ -121,39 +121,31 @@ function Shantata2026() {
         </div>
       </section>
 
-      {phase === "complete" ? (
-        <section className="campaign-recap section-wrap" aria-live="polite">
-          <p className="eyebrow">Campaign archive</p>
-          <h2>The reading hour has passed.</h2>
-          <p>Official recap and approved photographs will be added after organiser review.</p>
-        </section>
-      ) : (
-        <section className="participate-band">
-          <div className="participate-band__inner">
-            <div className="participate-band__heading">
-              <p className="eyebrow eyebrow--light">How to participate</p>
-              <h2>Three simple steps.</h2>
-            </div>
-            <ol className="participate-steps">
-              <li>
-                <img className="participate-steps__image" src={chooseBook} alt="" width={256} height={256} loading="lazy" />
-                <p><strong>Choose a book</strong> you want to read.</p>
-              </li>
-              <li>
-                <img className="participate-steps__image" src={readingBoy} alt="" width={256} height={256} loading="lazy" />
-                <p>
-                  <strong>Read wherever you are</strong> during the reading hour,{" "}
-                  <span>{shantata.hours}</span>.
-                </p>
-              </li>
-              <li>
-                <img className="participate-steps__image" src={sharingPhotos} alt="" width={256} height={256} loading="lazy" />
-                <p><strong>Share photos</strong> only through approved channels and with consent.</p>
-              </li>
-            </ol>
+      <section className="participate-band">
+        <div className="participate-band__inner">
+          <div className="participate-band__heading">
+            <p className="eyebrow eyebrow--light">How to participate</p>
+            <h2>Three simple steps.</h2>
           </div>
-        </section>
-      )}
+          <ol className="participate-steps">
+            <li>
+              <img className="participate-steps__image" src={chooseBook} alt="" width={256} height={256} loading="lazy" />
+              <p><strong>Choose a book</strong> you want to read.</p>
+            </li>
+            <li>
+              <img className="participate-steps__image" src={readingBoy} alt="" width={256} height={256} loading="lazy" />
+              <p>
+                <strong>Read wherever you are</strong> during the reading hour,{" "}
+                <span>{shantata.hours}</span>.
+              </p>
+            </li>
+            <li>
+              <img className="participate-steps__image" src={sharingPhotos} alt="" width={256} height={256} loading="lazy" />
+              <p><strong>Share photos</strong> only through approved channels and with consent.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
 
       <section
         id="shantata-photo-upload"

@@ -3188,18 +3188,6 @@
     margin-block: 8px 18px;
   }
 
-  .campaign-recap {
-    max-width: 1240px;
-    margin-inline: auto;
-    border-bottom: 1px solid var(--festival-rule);
-  }
-
-  .campaign-recap > p:last-child {
-    margin-top: 18px;
-    color: var(--muted-foreground);
-    font-size: 15px;
-  }
-
   .campaign-faq__content {
     max-width: 800px;
     margin-inline: auto;
