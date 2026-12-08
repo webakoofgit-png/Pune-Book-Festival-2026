@@ -1225,6 +1225,63 @@
     right: max(12px, env(safe-area-inset-right, 0px));
   }
 
+  .instagram-feed.section-wrap {
+    width: calc(100% - clamp(24px, 4vw, 64px));
+  }
+
+  .instagram-feed__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .instagram-feed__header h2 { margin-bottom: 0; }
+
+  .instagram-feed__embed {
+    display: block;
+    width: 100%;
+    height: clamp(520px, calc(65vw + 180px), 1480px);
+    border: 1px solid var(--festival-rule);
+    border-radius: 10px;
+    background: white;
+    box-shadow: 0 6px 20px #23150e12;
+  }
+
+  .instagram-feed__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 12px;
+    padding: 0;
+    margin-bottom: 18px;
+    list-style: none;
+  }
+
+  .instagram-feed__photo,
+  .instagram-feed__grid video {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 8px;
+    background: var(--muted);
+  }
+
+  .instagram-feed__grid video {
+    object-fit: contain;
+    background: #211b19;
+  }
+
+  .instagram-feed__photo img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: inherit;
+  }
+
   .floating-social-links__trigger {
     min-height: 44px;
     border-radius: 999px;

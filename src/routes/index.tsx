@@ -5,6 +5,7 @@ import festivalGrounds from "@/assets/gallery/photo-3.webp";
 import shantataLogo from "@/assets/logos/shantata logo .png";
 import childrenReading from "@/assets/programme/children-reading.webp";
 import { FestivalBook } from "@/components/festival-book";
+import { InstagramFeed } from "@/components/instagram-feed";
 import { AchievementTiles, ArchiveImpact, EditionLinks } from "@/components/festival-archive";
 import { Button } from "@/components/ui/button";
 import { festival2026 } from "@/lib/festival";
@@ -209,6 +210,8 @@ function Index() {
           </div>
         </div>
       </section>
+
+      <InstagramFeed />
 
       <section className="visit-band">
         <div className="visit-band__inner">
