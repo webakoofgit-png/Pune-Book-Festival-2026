@@ -208,7 +208,6 @@
     border-bottom: 1px solid var(--festival-rule);
   }
 
-  .site-header__inner,
   .site-footer__inner,
   .section-wrap {
     width: min(100% - 48px, 1240px);
@@ -217,6 +216,8 @@
 
   .site-header__inner {
     display: flex;
+    width: min(100% - 48px, 1360px);
+    margin-inline: auto;
     align-items: center;
     justify-content: space-between;
     min-height: calc(var(--site-header-height) - 1px);
