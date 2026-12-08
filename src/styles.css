@@ -3151,6 +3151,43 @@
     white-space: nowrap;
   }
 
+  .shantata-photo-upload.section-wrap {
+    padding-block: clamp(24px, 4vw, 52px);
+  }
+
+  .shantata-photo-upload__card {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: clamp(18px, 4vw, 48px);
+    padding: clamp(18px, 4vw, 44px);
+    border: 1px solid var(--festival-rule);
+    border-radius: 12px;
+    background: var(--muted);
+  }
+
+  .shantata-photo-upload__card img {
+    width: min(100%, 220px);
+    height: auto;
+    border: 1px solid var(--festival-rule);
+  }
+
+  .shantata-photo-upload__card > div {
+    flex: 1 1 260px;
+    min-width: 0;
+  }
+
+  .shantata-photo-upload__card h2 {
+    color: var(--festival-wine);
+    font-size: clamp(24px, 3vw, 38px);
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .shantata-photo-upload__card p {
+    margin-block: 8px 18px;
+  }
+
   .campaign-recap {
     max-width: 1240px;
     margin-inline: auto;

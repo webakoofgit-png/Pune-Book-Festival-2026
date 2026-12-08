@@ -2,6 +2,7 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, BookOpen, Clock, Instagram } from "lucide-react";
 
 import chooseBook from "@/assets/shantata/choose-book.webp";
+import photoUploadQr from "@/assets/shantata/photo-upload-qr.png";
 import readingBoy from "@/assets/shantata/reading-boy.webp";
 import readingBooks from "@/assets/shantata/reading-books.webp";
 import sharingPhotos from "@/assets/shantata/sharing-photos.webp";
@@ -154,6 +155,26 @@ function Shantata2026() {
         </section>
       )}
 
+      <section
+        id="shantata-photo-upload"
+        className="shantata-photo-upload section-wrap"
+        aria-labelledby="shantata-photo-upload-title"
+        lang="mr"
+      >
+        <div className="shantata-photo-upload__card">
+          <img src={photoUploadQr} alt="फोटो अपलोड फॉर्मचा QR कोड" width={264} height={264} />
+          <div>
+            <h2 id="shantata-photo-upload-title">वाचन करतानाचा फोटो अपलोड करा.</h2>
+            <p>QR कोड स्कॅन करा किंवा खालील बटणावर क्लिक करा.</p>
+            <Button asChild>
+              <a href={shantata.photoUploadUrl}>
+                फोटो अपलोड करा <ArrowUpRight aria-hidden="true" />
+              </a>
+            </Button>
+          </div>
+        </div>
+      </section>
+
       <section className="campaign-faq section-wrap">
         <div className="campaign-faq__content">
           <p className="eyebrow">Shantata, clearly</p>
@@ -169,7 +190,13 @@ function Shantata2026() {
             </div>
             <div>
               <dt>Where can I share a photo?</dt>
-              <dd>Only through organiser-approved channels. No photo upload is enabled here.</dd>
+              <dd>
+                Scan the QR code or use the{" "}
+                <a className="text-link" href={shantata.photoUploadUrl}>
+                  campaign photo upload form
+                </a>
+                .
+              </dd>
             </div>
           </dl>
         </div>
