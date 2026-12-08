@@ -28,7 +28,7 @@ export const festival2026 = {
   exhibitions: { email: "nbtexhibition3@gmail.com", phone: "+91 70651 92354" },
   tagline: "Where Stories Come Alive",
   shantata: {
-    photoUploadUrl: "https://photoupload.pbf26.in/",
+    photoUploadUrl: "https://thepunebookfestival2026.app",
     name: "शांतता... पुणेकर वाचत आहेत",
     date: "8 December 2026",
     hours: "11 AM–12 PM IST",
