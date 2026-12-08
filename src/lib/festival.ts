@@ -26,7 +26,8 @@ export const festival2026 = {
   organiserAffiliation: "Ministry of Education, Government of India",
   instagramUrl: "https://www.instagram.com/punebookfestival/",
   facebookUrl: "https://www.facebook.com/PuneBookFestival",
-  youtubeUrl: "https://www.youtube.com/@punebook_festival",
+  xUrl: "https://x.com/PuneBookFest",
+  youtubeUrl: "https://www.youtube.com/@PuneBook_Festival/",
   exhibitions: { email: "nbtexhibition3@gmail.com", phone: "+91 70651 92354" },
   tagline: "Where Stories Come Alive",
   shantata: {

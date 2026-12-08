@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import festivalFavicon from "../assets/favicon.png";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { FloatingSocialLinks } from "../components/floating-social-links";
 import { SiteFooter } from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
 
@@ -143,6 +144,7 @@ function RootComponent() {
         <Outlet />
       </main>
       <SiteFooter />
+      <FloatingSocialLinks />
     </QueryClientProvider>
   );
 }

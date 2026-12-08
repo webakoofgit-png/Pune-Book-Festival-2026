@@ -1,12 +1,14 @@
 import { Link } from "@tanstack/react-router";
 import { CalendarDays, Facebook, Instagram, MapPin, Youtube } from "lucide-react";
 
+import xLogo from "@/assets/social/x.svg";
 import { festival2026 } from "@/lib/festival";
 
 const socialLinks = [
-  { name: "Instagram", href: festival2026.instagramUrl, Icon: Instagram },
-  { name: "Facebook", href: festival2026.facebookUrl, Icon: Facebook },
-  { name: "YouTube", href: festival2026.youtubeUrl, Icon: Youtube },
+  { name: "Instagram", href: festival2026.instagramUrl, icon: <Instagram aria-hidden="true" /> },
+  { name: "Facebook", href: festival2026.facebookUrl, icon: <Facebook aria-hidden="true" /> },
+  { name: "X (Twitter)", href: festival2026.xUrl, icon: <img src={xLogo} alt="" /> },
+  { name: "YouTube", href: festival2026.youtubeUrl, icon: <Youtube aria-hidden="true" /> },
 ];
 
 const footerGroups = [
@@ -55,7 +57,7 @@ export function SiteFooter() {
             </li>
           </ul>
           <div className="site-footer__social-links">
-            {socialLinks.map(({ name, href, Icon }) => (
+            {socialLinks.map(({ name, href, icon }) => (
               <a
                 key={name}
                 className="site-footer__social"
@@ -65,7 +67,7 @@ export function SiteFooter() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <Icon aria-hidden="true" />
+                {icon}
               </a>
             ))}
           </div>

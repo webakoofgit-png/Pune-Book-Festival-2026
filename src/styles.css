@@ -1210,9 +1210,63 @@
     border-radius: 6px;
   }
 
-  .site-footer__social svg {
+  .site-footer__social :is(svg, img) {
     width: 17px;
     height: 17px;
+  }
+
+  .site-footer__social img {
+    filter: invert(1);
+  }
+
+  .floating-social-links {
+    position: fixed;
+    z-index: 10;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    right: max(12px, env(safe-area-inset-right, 0px));
+  }
+
+  .floating-social-links__trigger {
+    min-height: 44px;
+    border-radius: 999px;
+    box-shadow: 0 3px 12px #23150e38;
+  }
+
+  .floating-social-links__trigger[aria-expanded="true"] svg:last-child {
+    transform: rotate(180deg);
+  }
+
+  .floating-social-links__panel a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding-inline: 10px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .floating-social-links__panel a:hover {
+    background: var(--muted);
+  }
+
+  .floating-social-links__panel a:focus-visible {
+    outline: 2px solid var(--festival-wine);
+    outline-offset: 2px;
+  }
+
+  .floating-social-links__panel img {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+  }
+
+  @media (max-width: 760px), (max-height: 360px) {
+    .site-footer {
+      padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+    }
   }
 
   .site-footer__note {
