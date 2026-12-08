@@ -44,15 +44,17 @@ function InstagramProfilePreview() {
   }, []);
 
   return (
-    <iframe
-      ref={frame}
-      className="instagram-feed__embed"
-      src={new URL("embed/", instagramProfile).href}
-      style={height ? { height } : undefined}
-      title="Pune Book Festival Instagram profile preview"
-      loading="lazy"
-      scrolling="no"
-    />
+    <div className="instagram-feed__preview">
+      <iframe
+        ref={frame}
+        className="instagram-feed__embed"
+        src={new URL("embed/", instagramProfile).href}
+        style={height ? { height } : undefined}
+        title="Pune Book Festival Instagram profile preview"
+        loading="lazy"
+        scrolling="no"
+      />
+    </div>
   );
 }
 
@@ -73,62 +75,64 @@ export function InstagramFeed() {
       className="section-wrap festival-archive__section instagram-feed"
       aria-labelledby="instagram-feed-title"
     >
-      <div className="instagram-feed__header">
-        <h2 id="instagram-feed-title">Pune Book Festival on Instagram</h2>
+      <div className="instagram-feed__header section-wrap">
+        <h2 id="instagram-feed-title">Instagram updates</h2>
         <Button asChild variant="outline">
           <a href={instagramUrl} target="_blank" rel="noopener noreferrer">
-            <Instagram aria-hidden="true" /> Open Instagram <ArrowUpRight aria-hidden="true" />
+            <span>@punebookfestival</span> <ArrowUpRight aria-hidden="true" />
           </a>
         </Button>
       </div>
-      {items.length > 0 ? (
-        <>
-          <ul className="instagram-feed__grid">
-            {items.map(({ id, video, mediaUrl, thumbnailUrl, permalink }) => (
-              <li key={id}>
-                {video && mediaUrl ? (
-                  <video
-                    controls
-                    playsInline
-                    preload="none"
-                    src={mediaUrl}
-                    poster={thumbnailUrl}
-                    aria-label="Festival Instagram video"
-                  />
-                ) : (
-                  <a
-                    className="instagram-feed__photo"
-                    href={permalink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="View festival post on Instagram"
-                  >
-                    {mediaUrl ? (
-                      <img src={mediaUrl} alt="" loading="lazy" decoding="async" />
-                    ) : (
-                      <Instagram aria-hidden="true" />
-                    )}
-                  </a>
-                )}
-              </li>
-            ))}
-          </ul>
-          {feed.isFetchNextPageError && (
-            <p role="status">More posts couldn’t load. Please try again.</p>
-          )}
-          {feed.hasNextPage && (
-            <Button
-              variant="outline"
-              disabled={feed.isFetchingNextPage}
-              onClick={() => void feed.fetchNextPage()}
-            >
-              {feed.isFetchingNextPage ? "Loading…" : "Load more posts and reels"}
-            </Button>
-          )}
-        </>
-      ) : (
-        <InstagramProfilePreview />
-      )}
+      <div className="instagram-feed__content">
+        {items.length > 0 ? (
+          <>
+            <ul className="instagram-feed__grid">
+              {items.map(({ id, video, mediaUrl, thumbnailUrl, permalink }) => (
+                <li key={id}>
+                  {video && mediaUrl ? (
+                    <video
+                      controls
+                      playsInline
+                      preload="none"
+                      src={mediaUrl}
+                      poster={thumbnailUrl}
+                      aria-label="Festival Instagram video"
+                    />
+                  ) : (
+                    <a
+                      className="instagram-feed__photo"
+                      href={permalink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="View festival post on Instagram"
+                    >
+                      {mediaUrl ? (
+                        <img src={mediaUrl} alt="" loading="lazy" decoding="async" />
+                      ) : (
+                        <Instagram aria-hidden="true" />
+                      )}
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+            {feed.isFetchNextPageError && (
+              <p role="status">More posts couldn’t load. Please try again.</p>
+            )}
+            {feed.hasNextPage && (
+              <Button
+                variant="outline"
+                disabled={feed.isFetchingNextPage}
+                onClick={() => void feed.fetchNextPage()}
+              >
+                {feed.isFetchingNextPage ? "Loading…" : "Load more posts and reels"}
+              </Button>
+            )}
+          </>
+        ) : (
+          <InstagramProfilePreview />
+        )}
+      </div>
     </section>
   );
 }

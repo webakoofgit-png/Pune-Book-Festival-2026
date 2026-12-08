@@ -1226,28 +1226,41 @@
   }
 
   .instagram-feed.section-wrap {
-    width: calc(100% - clamp(24px, 4vw, 64px));
+    width: 100%;
   }
 
-  .instagram-feed__header {
+  .instagram-feed__content {
+    width: calc(100% - clamp(24px, 4vw, 64px));
+    margin-inline: auto;
+  }
+
+  .instagram-feed__header.section-wrap {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+    padding-block: 0;
     margin-bottom: 20px;
   }
 
   .instagram-feed__header h2 { margin-bottom: 0; }
 
-  .instagram-feed__embed {
-    display: block;
-    width: 100%;
-    height: clamp(520px, calc(65vw + 180px), 1480px);
+  .instagram-feed__preview {
+    overflow: hidden;
     border: 1px solid var(--festival-rule);
     border-radius: 10px;
     background: white;
     box-shadow: 0 6px 20px #23150e12;
+  }
+
+  .instagram-feed__embed {
+    display: block;
+    width: 100%;
+    height: clamp(520px, calc(65vw + 180px), 1480px);
+    border: 0;
+    /* Clip the corner badge inside Instagram's cross-origin preview. */
+    clip-path: polygon(0 0, calc(100% - 44px) 0, calc(100% - 44px) 42px, 100% 42px, 100% 100%, 0 100%);
   }
 
   .instagram-feed__grid {
