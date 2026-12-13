@@ -54,6 +54,7 @@ export const sitemapSections = [
       "/shantata-2026",
       ...Object.keys(initiatives).map((slug) => `/initiatives/${slug}`),
       "/news",
+      "/pustakwari",
       "/gallery",
       ...Object.keys(newsArticles).map((slug) => `/news/${slug}`),
       ...Object.keys(mediaPages).map((slug) => `/media/${slug}`),

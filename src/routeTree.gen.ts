@@ -18,6 +18,7 @@ import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as LitfestRouteImport } from './routes/litfest'
 import { Route as ParticipateRouteImport } from './routes/participate'
 import { Route as PbfFactsDothtmlRouteImport } from './routes/pbf-facts[.]html'
+import { Route as PustakwariRouteImport } from './routes/pustakwari'
 import { Route as ScheduleRouteImport } from './routes/schedule'
 import { Route as Shantata2026RouteImport } from './routes/shantata-2026'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -86,6 +87,11 @@ const ParticipateRoute = ParticipateRouteImport.update({
 const PbfFactsDothtmlRoute = PbfFactsDothtmlRouteImport.update({
   id: '/pbf-facts.html',
   path: '/pbf-facts.html',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PustakwariRoute = PustakwariRouteImport.update({
+  id: '/pustakwari',
+  path: '/pustakwari',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ScheduleRoute = ScheduleRouteImport.update({
@@ -221,6 +227,7 @@ export interface FileRoutesByFullPath {
   '/litfest': typeof LitfestRoute
   '/participate': typeof ParticipateRoute
   '/pbf-facts.html': typeof PbfFactsDothtmlRoute
+  '/pustakwari': typeof PustakwariRoute
   '/schedule': typeof ScheduleRoute
   '/shantata-2026': typeof Shantata2026Route
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -256,6 +263,7 @@ export interface FileRoutesByTo {
   '/litfest': typeof LitfestRoute
   '/participate': typeof ParticipateRoute
   '/pbf-facts.html': typeof PbfFactsDothtmlRoute
+  '/pustakwari': typeof PustakwariRoute
   '/schedule': typeof ScheduleRoute
   '/shantata-2026': typeof Shantata2026Route
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -292,6 +300,7 @@ export interface FileRoutesById {
   '/litfest': typeof LitfestRoute
   '/participate': typeof ParticipateRoute
   '/pbf-facts.html': typeof PbfFactsDothtmlRoute
+  '/pustakwari': typeof PustakwariRoute
   '/schedule': typeof ScheduleRoute
   '/shantata-2026': typeof Shantata2026Route
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -329,6 +338,7 @@ export interface FileRouteTypes {
     | '/litfest'
     | '/participate'
     | '/pbf-facts.html'
+    | '/pustakwari'
     | '/schedule'
     | '/shantata-2026'
     | '/sitemap.xml'
@@ -364,6 +374,7 @@ export interface FileRouteTypes {
     | '/litfest'
     | '/participate'
     | '/pbf-facts.html'
+    | '/pustakwari'
     | '/schedule'
     | '/shantata-2026'
     | '/sitemap.xml'
@@ -399,6 +410,7 @@ export interface FileRouteTypes {
     | '/litfest'
     | '/participate'
     | '/pbf-facts.html'
+    | '/pustakwari'
     | '/schedule'
     | '/shantata-2026'
     | '/sitemap.xml'
@@ -435,6 +447,7 @@ export interface RootRouteChildren {
   LitfestRoute: typeof LitfestRoute
   ParticipateRoute: typeof ParticipateRoute
   PbfFactsDothtmlRoute: typeof PbfFactsDothtmlRoute
+  PustakwariRoute: typeof PustakwariRoute
   ScheduleRoute: typeof ScheduleRoute
   Shantata2026Route: typeof Shantata2026Route
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -524,6 +537,13 @@ declare module '@tanstack/react-router' {
       path: '/pbf-facts.html'
       fullPath: '/pbf-facts.html'
       preLoaderRoute: typeof PbfFactsDothtmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pustakwari': {
+      id: '/pustakwari'
+      path: '/pustakwari'
+      fullPath: '/pustakwari'
+      preLoaderRoute: typeof PustakwariRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/schedule': {
@@ -707,6 +727,7 @@ const rootRouteChildren: RootRouteChildren = {
   LitfestRoute: LitfestRoute,
   ParticipateRoute: ParticipateRoute,
   PbfFactsDothtmlRoute: PbfFactsDothtmlRoute,
+  PustakwariRoute: PustakwariRoute,
   ScheduleRoute: ScheduleRoute,
   Shantata2026Route: Shantata2026Route,
   SitemapDotxmlRoute: SitemapDotxmlRoute,

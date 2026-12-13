@@ -20,6 +20,7 @@ const navItems = [
   { label: "Achievements", to: "/achievements" as const },
   { label: "Schedule", to: "/schedule" as const },
   { label: "Shantata", to: "/shantata-2026" as const },
+  { label: "Pustakwari", to: "/pustakwari" as const },
 ];
 
 export function SiteHeader() {
@@ -46,7 +47,7 @@ export function SiteHeader() {
           type="button"
           variant="ghost"
           size="icon"
-          className="hidden [@media(max-width:840px)]:inline-flex"
+          className="hidden [@media(max-width:1050px)]:inline-flex"
           aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={menuOpen}
           aria-controls="festival-navigation"

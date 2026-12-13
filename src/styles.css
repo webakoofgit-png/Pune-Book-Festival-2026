@@ -3470,12 +3470,12 @@
     min-height: 250px;
   }
 
-  @media (max-width: 960px) {
+  @media (max-width: 1200px) {
     .site-nav { gap: 14px; }
     .site-nav__link { font-size: 14px; }
   }
 
-  @media (max-width: 840px) {
+  @media (max-width: 1050px) {
     .site-header__inner { gap: 12px; }
     .site-nav {
       position: absolute;
