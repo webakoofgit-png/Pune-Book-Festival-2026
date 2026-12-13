@@ -21,7 +21,9 @@ export const pustakwariUpload: Plugin = {
     }
     const password = (await readFile(passwordFile, "utf8")).trim();
     if (!password) throw new Error("Missing Pustakwari admin password");
-    const expected = Buffer.from("Basic " + Buffer.from("admin:" + password).toString("base64"));
+    const expected = Buffer.from(
+      "Basic " + Buffer.from("punebookfestival2026:" + password).toString("base64"),
+    );
     server.middlewares.use("/admin/pustakwari", async (req, res) => {
       const reply = (status: number, message: string) => {
         res.statusCode = status;
