@@ -1,3 +1,4 @@
+import { NewspaperReader } from "@/components/newspaper-reader";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Download, ExternalLink, Newspaper } from "lucide-react";
@@ -59,16 +60,16 @@ function Pustakwari() {
   });
   const format = (date: string) => dates.format(new Date(date));
   return (
-    <article className="festival-page festival-archive" lang={lang}>
+    <article className="festival-page festival-archive pustakwari" lang={lang}>
       <ArchiveHero title={mr ? "पुस्तकवारी" : "Pustakwari"} description={intro[lang]} lang={lang} />
       <section id="reader" className="section-wrap festival-archive__section scroll-mt-24">
         {issue ? (
           <>
-            <div className="flex flex-wrap gap-3 items-center mb-6">
-              <label className="font-semibold">
+            <div className="flex flex-wrap gap-3 items-center mb-4 max-sm:grid max-sm:grid-cols-2 max-sm:gap-2">
+              <label className="flex items-center font-semibold max-sm:col-span-2">
                 {mr ? "तारीख" : "Date"}
                 <select
-                  className="ml-3 border rounded-md p-2"
+                  className="ml-3 border rounded-md p-2 min-w-0 h-11 max-sm:flex-1 max-sm:text-sm"
                   value={issue.date}
                   onChange={(e) =>
                     setSelected(editions.find((item) => item.date === e.target.value)?.id ?? "")
@@ -83,7 +84,7 @@ function Pustakwari() {
                 </select>
               </label>
               {sameDay.length > 1 && (
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-2 max-sm:col-span-2">
                   {sameDay
                     .slice()
                     .reverse()
@@ -99,24 +100,28 @@ function Pustakwari() {
                     ))}
                 </div>
               )}
-              <Button asChild variant="outline">
+              <Button
+                className="min-h-11 max-sm:px-1 max-sm:gap-1 max-sm:text-xs"
+                asChild
+                variant="outline"
+              >
                 <a href={issue.url} target="_blank" rel="noopener noreferrer">
                   <ExternalLink />
-                  {mr ? "नवीन टॅबमध्ये उघडा" : "Open in new tab"}
+                  {mr ? "नवीन टॅबमध्ये उघडा" : "Open PDF"}
                 </a>
               </Button>
-              <Button asChild>
+              <Button className="min-h-11 max-sm:px-1 max-sm:gap-1 max-sm:text-xs" asChild>
                 <a href={issue.url} download={"Pustakwari-" + issue.id + ".pdf"}>
                   <Download />
                   {mr ? "डाउनलोड करा" : "Download PDF"}
                 </a>
               </Button>
             </div>
-            <iframe
+            <NewspaperReader
               key={issue.id}
               title={"Pustakwari " + format(issue.date) + " " + label(issue.number)}
-              src={issue.url + "#view=FitH"}
-              className="w-full h-[75vh] rounded-lg border"
+              url={issue.url}
+              mr={mr}
             />
           </>
         ) : (

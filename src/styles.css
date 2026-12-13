@@ -3669,3 +3669,11 @@
     }
   }
 }
+
+/* Keep the social menu clear of newspaper columns. */
+body:has(.pustakwari) .floating-social-links {
+  position: static;
+  display: flex;
+  justify-content: center;
+  padding: 1rem;
+}
