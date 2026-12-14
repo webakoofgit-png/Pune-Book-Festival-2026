@@ -1,6 +1,6 @@
 import { NewspaperReader } from "@/components/newspaper-reader";
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Download, ExternalLink, Newspaper } from "lucide-react";
 import { ArchiveHero, archiveHead, languageSearch } from "@/components/festival-archive";
 import { Button } from "@/components/ui/button";
@@ -46,14 +46,6 @@ function Pustakwari() {
   const issue = editions.find((item) => item.id === selected) ?? editions[0];
   const sameDay = editions.filter((item) => item.date === issue?.date);
   const label = (number: number) => (mr ? "अंक " : "Edition ") + number;
-  useEffect(() => {
-    const saved = sessionStorage.getItem("pustakwari-upload");
-    if (saved) {
-      sessionStorage.removeItem("pustakwari-upload");
-      setSelected(saved);
-      document.getElementById("reader")?.scrollIntoView();
-    }
-  }, []);
   const dates = new Intl.DateTimeFormat(mr ? "mr-IN" : "en-IN", {
     dateStyle: "long",
     timeZone: "UTC",
