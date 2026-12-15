@@ -15,6 +15,7 @@ import { Route as AuthorsRouteImport } from './routes/authors'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ExhibitorsRouteImport } from './routes/exhibitors'
 import { Route as GalleryRouteImport } from './routes/gallery'
+import { Route as HighlightsRouteImport } from './routes/highlights'
 import { Route as LitfestRouteImport } from './routes/litfest'
 import { Route as ParticipateRouteImport } from './routes/participate'
 import { Route as PbfFactsDothtmlRouteImport } from './routes/pbf-facts[.]html'
@@ -72,6 +73,11 @@ const ExhibitorsRoute = ExhibitorsRouteImport.update({
 const GalleryRoute = GalleryRouteImport.update({
   id: '/gallery',
   path: '/gallery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HighlightsRoute = HighlightsRouteImport.update({
+  id: '/highlights',
+  path: '/highlights',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LitfestRoute = LitfestRouteImport.update({
@@ -224,6 +230,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/exhibitors': typeof ExhibitorsRoute
   '/gallery': typeof GalleryRoute
+  '/highlights': typeof HighlightsRoute
   '/litfest': typeof LitfestRoute
   '/participate': typeof ParticipateRoute
   '/pbf-facts.html': typeof PbfFactsDothtmlRoute
@@ -260,6 +267,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/exhibitors': typeof ExhibitorsRoute
   '/gallery': typeof GalleryRoute
+  '/highlights': typeof HighlightsRoute
   '/litfest': typeof LitfestRoute
   '/participate': typeof ParticipateRoute
   '/pbf-facts.html': typeof PbfFactsDothtmlRoute
@@ -297,6 +305,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/exhibitors': typeof ExhibitorsRoute
   '/gallery': typeof GalleryRoute
+  '/highlights': typeof HighlightsRoute
   '/litfest': typeof LitfestRoute
   '/participate': typeof ParticipateRoute
   '/pbf-facts.html': typeof PbfFactsDothtmlRoute
@@ -335,6 +344,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/exhibitors'
     | '/gallery'
+    | '/highlights'
     | '/litfest'
     | '/participate'
     | '/pbf-facts.html'
@@ -371,6 +381,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/exhibitors'
     | '/gallery'
+    | '/highlights'
     | '/litfest'
     | '/participate'
     | '/pbf-facts.html'
@@ -407,6 +418,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/exhibitors'
     | '/gallery'
+    | '/highlights'
     | '/litfest'
     | '/participate'
     | '/pbf-facts.html'
@@ -444,6 +456,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   ExhibitorsRoute: typeof ExhibitorsRoute
   GalleryRoute: typeof GalleryRoute
+  HighlightsRoute: typeof HighlightsRoute
   LitfestRoute: typeof LitfestRoute
   ParticipateRoute: typeof ParticipateRoute
   PbfFactsDothtmlRoute: typeof PbfFactsDothtmlRoute
@@ -516,6 +529,13 @@ declare module '@tanstack/react-router' {
       path: '/gallery'
       fullPath: '/gallery'
       preLoaderRoute: typeof GalleryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/highlights': {
+      id: '/highlights'
+      path: '/highlights'
+      fullPath: '/highlights'
+      preLoaderRoute: typeof HighlightsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/litfest': {
@@ -724,6 +744,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   ExhibitorsRoute: ExhibitorsRoute,
   GalleryRoute: GalleryRoute,
+  HighlightsRoute: HighlightsRoute,
   LitfestRoute: LitfestRoute,
   ParticipateRoute: ParticipateRoute,
   PbfFactsDothtmlRoute: PbfFactsDothtmlRoute,

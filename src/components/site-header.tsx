@@ -21,6 +21,7 @@ const navItems = [
   { label: "Schedule", to: "/schedule" as const },
   { label: "Shantata", to: "/shantata-2026" as const },
   { label: "Pustakwari", to: "/pustakwari" as const },
+  { label: "Highlights", to: "/highlights" as const },
 ];
 
 export function SiteHeader() {
@@ -93,7 +94,9 @@ export function SiteHeader() {
                 </DropdownMenuItem>
               ))}
               <DropdownMenuItem asChild>
-                <Link to="/editions" onClick={() => setMenuOpen(false)}>All editions</Link>
+                <Link to="/editions" onClick={() => setMenuOpen(false)}>
+                  All editions
+                </Link>
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -121,8 +124,12 @@ export function SiteHeader() {
             className="announcement-strip__link"
             onClick={() => setMenuOpen(false)}
           >
-            <span className="announcement-strip__link-label">{phase === "complete" ? "Reading hour recap" : "Join the reading hour"}</span>
-            <span className="announcement-strip__link-short">{phase === "complete" ? "Recap" : "Join in"}</span>
+            <span className="announcement-strip__link-label">
+              {phase === "complete" ? "Reading hour recap" : "Join the reading hour"}
+            </span>
+            <span className="announcement-strip__link-short">
+              {phase === "complete" ? "Recap" : "Join in"}
+            </span>
             <ArrowRight aria-hidden="true" />
           </Link>
         </div>
