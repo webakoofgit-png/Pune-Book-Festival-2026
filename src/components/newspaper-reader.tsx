@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type TouchEvent } from "react";
 import { ChevronLeft, ChevronRight, Minus, Plus } from "lucide-react";
 import type { PDFDocumentProxy, RenderTask } from "pdfjs-dist";
 import { Button } from "@/components/ui/button";
@@ -34,6 +34,7 @@ function PageReader({ url, title, mr }: Props) {
   const [failed, setFailed] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null);
   const frame = useRef<HTMLDivElement>(null);
+  const touchStart = useRef<{ x: number; y: number }>();
   useEffect(() => {
     let disposed = false;
     let destroy: (() => void) | undefined;
@@ -103,6 +104,21 @@ function PageReader({ url, title, mr }: Props) {
   useEffect(() => {
     frame.current?.scrollTo(0, 0);
   }, [page]);
+  const handleTouchStart = (event: TouchEvent<HTMLDivElement>) => {
+    const touch = event.touches[0];
+    touchStart.current = { x: touch.clientX, y: touch.clientY };
+  };
+  const handleTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
+    const start = touchStart.current;
+    touchStart.current = undefined;
+    if (!start || !doc) return;
+    const touch = event.changedTouches[0];
+    const deltaX = touch.clientX - start.x;
+    const deltaY = touch.clientY - start.y;
+    if (Math.abs(deltaX) < 55 || Math.abs(deltaX) < Math.abs(deltaY) * 1.2) return;
+    if (deltaX < 0 && page < doc.numPages) setPage((current) => current + 1);
+    if (deltaX > 0 && page > 1) setPage((current) => current - 1);
+  };
   if (failed)
     return (
       <a
@@ -164,7 +180,13 @@ function PageReader({ url, title, mr }: Props) {
           <Plus />
         </Button>
       </div>
-      <div ref={frame} className="relative overflow-auto max-h-[72dvh] min-h-40" aria-busy={busy}>
+      <div
+        ref={frame}
+        className="relative overflow-auto max-h-[72dvh] min-h-40"
+        aria-busy={busy}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+      >
         {busy && (
           <div role="status" className="sticky top-4 left-0 text-center h-0">
             {mr ? "पान उघडत आहे…" : "Loading page…"}
